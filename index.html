@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mekke Medine sesli rehber</title>
-<meta name="claude:search" content="Mekke ve Medine'deki ziyaret yerleri için Türkçe sesli rehber. Kâbe, Hira, Sevr, Arafat, Mescid-i Nebevî, Kuba, Kıbleteyn, Uhud gibi yerlerin tarihini ve orada yaşanan olayları sesli anlatır. Konum açıkken bir yere yaklaşınca anlatımı kendiliğinden başlatır; ziyaret edilen yerler işaretlenebilir. Siyah ve altın renkli, kartlardan oluşan bir rehber uygulaması.">
+<meta name="claude:search" content="Mekke ve Medine için Türkçe sesli rehber uygulaması. Kâbe, Hira, Sevr, Arafat, Mescid-i Nebevî, Kuba, Uhud, Taif, Hudeybiye gibi yerlerin tarihini sesli anlatır; Mescid-i Haram ve Mescid-i Nebevî içinde durak durak tur yaptırır. Adım adım umre rehberi, dualar ve tavaf ile sa'y sayacı içerir; kaybolunca otele dönüş ve yardım kartı sunar. Siyah ve altın renkli, sekmeli bir rehber.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#13110e">
@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Sesli Rehber">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0f0d0b);--card:light-dark(#fff,#1b1814);--ink:light-dark(#1a1611,#efe8da);--mut:light-dark(#6b6255,#a89e8c);--line:light-dark(#e3dccd,#2e2922);--gold:#c9a24a;--gold2:light-dark(#8a6a1f,#e0bd6a);--kis:#13110e;--grn:light-dark(#1f6b4a,#4fb487)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0f0d0b);--card:light-dark(#fff,#1b1814);--ink:light-dark(#1a1611,#efe8da);--mut:light-dark(#6b6255,#a89e8c);--line:light-dark(#e3dccd,#2e2922);--gold:#c9a24a;--gold2:light-dark(#8a6a1f,#e0bd6a);--kis:#13110e;--grn:light-dark(#1f6b4a,#4fb487);--red:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -24,72 +24,195 @@ header{background:var(--kis);color:#efe8da;padding:22px 16px 0;background-image:
 h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
 h1 span{font-family:Amiri,serif;color:var(--gold);font-weight:700;display:block;font-size:.7em;margin-bottom:4px}
 .sub{color:#cbbf9f;margin:0 0 18px;max-width:60ch}
-.tabs{display:flex;gap:4px}
-.tabs{padding-bottom:14px}
-.tabs button{flex:1;font:800 19px Manrope,sans-serif;padding:14px;border:2px solid var(--gold);border-radius:999px;background:transparent;color:#efe8da;cursor:pointer;min-height:52px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;padding-bottom:14px}
+.tabs button{font:800 17px Manrope,sans-serif;padding:10px;border:2px solid var(--gold);border-radius:999px;background:transparent;color:#efe8da;cursor:pointer;min-height:50px}
 .tabs button[aria-selected=true]{background:var(--gold);color:#13110e}
 main{padding:16px}
-.tour{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;display:grid;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;display:grid;gap:12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button.b{font:700 16px Manrope,sans-serif;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
 button.b.p{background:var(--gold);color:#13110e}
 button.b.g{border-color:var(--grn)}
+button.b.s{min-height:40px;padding:6px 14px;font-size:15px}
 .card .row+.row{margin-top:10px}
-button.b:focus-visible,.tabs button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
 .st{color:var(--mut);font-size:15px}
 .near{font-weight:800;font-size:18px}
 label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 input[type=range]{width:140px;accent-color:var(--gold)}
-select{font:16px Manrope,sans-serif;min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
-.now{position:sticky;bottom:0;background:var(--kis);color:#efe8da;padding:12px 16px;display:none;gap:12px;align-items:center;z-index:5}
+select,input[type=text],input[type=tel],textarea{font:16px Manrope,sans-serif;min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.f{display:grid;gap:4px;font-size:15px;font-weight:600}
+.f input,.f textarea{width:100%}
+.now{position:sticky;bottom:0;background:var(--kis);color:#efe8da;padding:10px 16px;display:none;gap:10px;align-items:center;z-index:5;flex-wrap:wrap}
 .now.on{display:flex}
-.now b{flex:1;font-size:15px}
+.now b{flex:1 1 180px;font-size:15px}
 .now button{border-color:var(--gold);color:#efe8da}
+.now button.p{color:#13110e}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .card.playing{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .top{display:flex;gap:12px;align-items:flex-start}
 .num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--kis);color:var(--gold);display:grid;place-items:center;font-weight:800}
 .card.seen .num{background:var(--grn);color:#fff}
 h2{margin:0;font-size:21px;line-height:1.2}
+h3{font-size:18px;margin:4px 0}
 .ar{font-family:Amiri,serif;color:var(--gold2);font-size:20px;line-height:1.3}
 .meta{color:var(--mut);font-size:14px;margin-top:2px}
 .sum{margin:10px 0}
+.where{margin:10px 0;padding:10px 12px;border-inline-start:4px solid var(--grn);background:light-dark(#eef5f0,#16211b);border-radius:8px}
 details summary{cursor:pointer;color:var(--gold2);font-weight:700;min-height:44px;display:flex;align-items:center}
 details p{margin:0 0 10px;max-width:68ch}
 details h3{font-size:17px;margin:16px 0 6px;color:var(--gold2)}
 .dist{font-weight:700;color:var(--grn)}
 a{color:var(--gold2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 200px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#13110e}
+.dua{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;display:grid;gap:6px}
+.dua .arb{font-family:Amiri,serif;font-size:26px;line-height:1.7;direction:rtl;text-align:right;color:var(--ink)}
+.dua .ok{font-weight:700}
+.dua .mn{color:var(--mut);font-size:15px}
+.dua .hd{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800;color:var(--gold2)}
+.ctr{display:grid;gap:10px;justify-items:center;text-align:center;margin-top:12px;padding:16px;border-radius:16px;background:var(--kis);color:#efe8da}
+.ctr .big{width:min(240px,70vw);aspect-ratio:1;border-radius:50%;border:6px solid var(--gold);background:#1e1b17;color:#efe8da;font:800 64px/1 Manrope,sans-serif;cursor:pointer;display:grid;place-items:center;align-content:center;gap:6px}
+.ctr .big small{font-size:16px;font-weight:600;color:#cbbf9f}
+.ctr .big.done{background:var(--gold);color:#13110e}
+.ctr .big.done small{color:#13110e}
+.ctr .hint{font-size:17px;font-weight:700;color:var(--gold)}
+.ctr .dots{display:flex;gap:8px}
+.ctr .dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold)}
+.ctr .dots i.on{background:var(--gold)}
+.ctr button.b{color:#efe8da}
+.nav{display:grid;place-items:center;gap:8px;padding:12px 0}
+.arrow{width:120px;height:120px;transition:transform .3s}
+.bigd{font-size:40px;font-weight:800;line-height:1}
+.help{position:fixed;inset:0;background:#fff;color:#000;z-index:20;padding:24px;display:none;overflow:auto}
+.help.on{display:block}
+.help .arb{font-family:Amiri,serif;font-size:34px;line-height:1.6;direction:rtl;text-align:right}
+.help p{font-size:22px;margin:0 0 16px}
+.help .hn{font-size:30px;font-weight:800}
+.emg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.emg a{display:grid;padding:12px;border:2px solid var(--red);border-radius:12px;text-decoration:none;color:var(--ink)}
+.emg a b{font-size:28px;color:var(--red)}
+ul.tips{margin:0;padding-inline-start:20px}
+ul.tips li{margin-bottom:6px}
 footer{color:var(--mut);font-size:14px;padding:8px 16px 40px;max-width:900px;margin:0 auto}
+[hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .2s}}
+@media(prefers-reduced-motion:reduce){.arrow{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <h1><span>مكة · المدينة</span>Mekke ve Medine sesli rehber</h1>
-<p class="sub">Bir yerin yanından geçerken orada yaşananları dinleyin. Konum açıkken yaklaştığınız yer kendiliğinden anlatılır; isterseniz kartlardan seçip dinleyebilirsiniz.</p>
-<div class="tabs" role="tablist">
-<button role="tab" id="t-mekke" aria-selected="true">Mekke</button>
-<button role="tab" id="t-medine" aria-selected="false">Medine</button>
-</div>
+<p class="sub">Gezdiğiniz yerlerin tarihini dinleyin, mescitlerin içinde durak durak dolaşın, umrenizi adım adım yapın. Kaybolursanız otelinize dönmenize yardım eder.</p>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="mekke" aria-selected="true">Mekke</button>
+<button role="tab" data-v="medine" aria-selected="false">Medine</button>
+<button role="tab" data-v="ic" aria-selected="false">Mescid içi</button>
+<button role="tab" data-v="umre" aria-selected="false">Umre</button>
+<button role="tab" data-v="kayip" aria-selected="false">Kaybolursam</button>
+</nav>
 </div></header>
 <main class="wrap">
-<section class="tour">
+<details class="box" id="voicebox">
+<summary>Ses ayarları</summary>
+<div class="row"><label for="voice">Okuyan ses</label><select id="voice"><option value="">Otomatik (Türkçe erkek ses varsa o)</option></select><button class="b s" id="test">Sesi dene</button></div>
+<div class="st" id="vnote"></div>
+<div class="row"><label for="rate">Okuma hızı</label><input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="0.95"><span class="st" id="rv">0.95</span>
+<label for="pitch">Ses kalınlığı</label><input type="range" id="pitch" min="0.5" max="1.3" step="0.05" value="1"></div>
+</details>
+
+<section id="s-places">
+<div class="box">
 <div class="row">
 <button class="b p" id="gps">Konumla turu başlat</button>
 <label><input type="checkbox" id="auto" checked> Yaklaşınca kendiliğinden anlat</label>
 </div>
 <div class="near" id="near">Konum kapalı</div>
 <div class="st" id="st">Konum izni verilemezse kartlardaki “Tarihini dinle” düğmesine dokunun.</div>
-<div class="row"><label for="voice">Okuyan ses</label><select id="voice"><option value="">Otomatik (Türkçe erkek ses varsa o)</option></select><button class="b" id="test">Sesi dene</button></div>
-<div class="st" id="vnote"></div>
-<div class="row"><label for="rate">Okuma hızı</label><input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="0.95"><span class="st" id="rv">0.95</span>
-<label for="pitch">Ses kalınlığı</label><input type="range" id="pitch" min="0.5" max="1.3" step="0.05" value="1"></div>
-</section>
+</div>
 <div id="list"></div>
+</section>
+
+<section id="s-ic" hidden>
+<div class="seg" id="tsel"></div>
+<p class="st" id="tsum"></p>
+<div id="tlist"></div>
+</section>
+
+<section id="s-umre" hidden>
+<div class="box"><p style="margin:0">Umrenin yedi adımı sırayla anlatılır. Her adımın dualarını Arapçası, okunuşu ve anlamıyla bulabilir, ayrı ayrı dinleyebilirsiniz. Tavaf ve sa’y adımlarında şavt sayacı vardır.</p>
+<p class="st" style="margin:0">Fıkhi ayrıntılar mezhebe göre değişebilir; tereddütte kafilenizin din görevlisine ya da Diyanet’in hac ve umre rehberine danışın.</p></div>
+<div id="ulist"></div>
+<h2 style="margin:24px 0 8px">Dualar</h2>
+<div id="dlist"></div>
+</section>
+
+<section id="s-kayip" hidden>
+<div class="box">
+<h2>Otelime dön</h2>
+<p class="st" style="margin:0">Otelinizin önündeyken “Burayı otelim olarak kaydet”e dokunun. Kaybolduğunuzda “Yolu göster” size yönü ve mesafeyi gösterir.</p>
+<div class="f">Otelin adı<input type="text" id="k-hotel" autocomplete="off" placeholder="Örneğin: otelin tabelasındaki ad"></div>
+<div class="f">Otelin adresi ya da yakınındaki bilinen bir yer<input type="text" id="k-addr" autocomplete="off"></div>
+<div class="row"><button class="b" id="k-save">Burayı otelim olarak kaydet</button><span class="st" id="k-saved"></span></div>
+<div class="row"><button class="b p" id="k-go">Yolu göster</button><a id="k-map" href="#" target="_blank" rel="noopener" hidden>Google Haritalar’da yürüyüş yolu</a></div>
+<div class="nav" id="k-nav" hidden>
+<svg class="arrow" id="k-arrow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="4"/><path d="M50 8 L74 70 L50 58 L26 70 Z" fill="#c9a24a"/></svg>
+<div class="bigd" id="k-dist">–</div>
+<div class="near" id="k-dir"></div>
+<div class="st" id="k-note"></div>
+</div>
+</div>
+<div class="box">
+<h2>Kapılar ve buluşma yeri</h2>
+<div class="f">Mescid-i Haram’da girdiğim kapı (numarası ve adı)<input type="text" id="k-gate1" autocomplete="off" placeholder="Örneğin: 79 · Kral Fahd kapısı"></div>
+<div class="f">Mescid-i Nebevî’de girdiğim kapı<input type="text" id="k-gate2" autocomplete="off" placeholder="Örneğin: 25"></div>
+<div class="f">Kafilemizle buluşma yerimiz<textarea id="k-meet" rows="2"></textarea></div>
+</div>
+<div class="box">
+<h2>Telefonlar</h2>
+<div class="f">Kafile rehberi / grup başkanı<input type="tel" id="k-t1" autocomplete="off"></div>
+<div class="f">Oda arkadaşım / yakınım<input type="tel" id="k-t2" autocomplete="off"></div>
+<div class="f">Türkiye Cidde Başkonsolosluğu (yola çıkmadan resmi sitesinden yazın)<input type="tel" id="k-t3" autocomplete="off"></div>
+<div class="row" id="k-calls"></div>
+<h3>Suudi Arabistan acil numaraları</h3>
+<div class="emg">
+<a href="tel:911"><b>911</b>Birleşik acil hattı (Mekke, Medine)</a>
+<a href="tel:997"><b>997</b>Ambulans</a>
+<a href="tel:999"><b>999</b>Polis</a>
+<a href="tel:998"><b>998</b>Sivil savunma, itfaiye</a>
+</div>
+</div>
+<div class="box">
+<h2>Yardım kartı</h2>
+<p class="st" style="margin:0">Yolunuzu kaybettiğinizde bu kartı açıp bir görevliye ya da esnafa gösterin. Otel adınız ve adresiniz kartta görünür.</p>
+<button class="b p" id="k-help">Yardım kartını göster</button>
+</div>
+<div class="box">
+<h2>Kaybolursanız</h2>
+<ul class="tips">
+<li>Paniğe kapılmayın; bulunduğunuz yerde, bir kapının ya da sütunun yanında durun.</li>
+<li>Mescidin kapılarının üzerinde büyük numaralar yazar. Yakındaki kapının numarasını kafilenize telefonla bildirin.</li>
+<li>Mekke’de Saat Kulesi her yerden görünür; otelinizin kuleye göre hangi yönde olduğunu önceden öğrenin.</li>
+<li>Güvenlik görevlilerine ve gönüllülere yardım kartını gösterin. Mescitlerin çevresinde kayıp yardım noktaları bulunur.</li>
+<li>Yanınızda yedek pil taşıyın; telefonun şarjı biterse bu bilgileri bir kâğıda da yazın.</li>
+</ul>
+</div>
+</section>
 </main>
-<div class="now" id="now"><b id="nowt"></b><button class="b" id="stop">Durdur</button></div>
-<footer>Anlatımlar siyer kaynaklarındaki yaygın rivayetlere dayanır; tarihler yaklaşıktır, bazı yerlerin konumu hakkında farklı görüşler vardır. Koordinatlar yaklaşıktır.</footer>
+<div class="now" id="now"><b id="nowt"></b><button class="b p" id="next" hidden>Sıradaki</button><button class="b" id="stop">Durdur</button></div>
+<div class="help" id="help" role="dialog" aria-label="Yardım kartı">
+<p class="arb">لقد ضللت الطريق. أرجو مساعدتي في الوصول إلى فندقي.</p>
+<p>I am lost. Please help me get to my hotel.</p>
+<p>Yolumu kaybettim. Otelime ulaşmam için lütfen yardım edin.</p>
+<p class="arb">اسم الفندق</p>
+<p class="hn" id="h-hotel"></p>
+<p id="h-addr"></p>
+<p id="h-tel"></p>
+<button class="b p" id="h-close" style="color:#000">Kapat</button>
+</div>
+<footer>Anlatımlar siyer kaynaklarındaki yaygın rivayetlere dayanır; tarihler yaklaşıktır, bazı yerlerin konumu hakkında farklı görüşler vardır. Koordinatlar yaklaşıktır. Bu sayfaya yazdığınız bilgiler yalnızca bu telefonda saklanır.</footer>
 <script>
 {
 const P={
@@ -291,80 +414,373 @@ k:'Telbiye, “Buyur Allah’ım, buyur! Buyur, senin hiçbir ortağın yoktur, 
 d:'Bedir şehitliği duvarla çevrilidir ve dışarıdan ziyaret edilir. Burada şehitlere selam verip Fâtiha okunur. Şehitliğin yakınında savaş alanının bir kısmı, Melekler Dağı denilen tepe ve Arîş Mescidi bulunur. Bedir’e genellikle Medine’den Mekke’ye ya da Mekke’den Medine’ye giderken uğranır; yolculuk otobüsle iki saat kadar sürer. Enfâl suresinin ilk ayetlerini okumak bu ziyaretin en güzel hazırlığıdır.',
 k:'Savaştan sonra Kureyş ölüleri bir kuyuya atıldı. Peygamber Efendimiz kuyunun başına gelip onlara isimleriyle seslendi: “Biz Rabbimizin bize vaat ettiğini hak bulduk; siz de Rabbinizin size vaat ettiğini hak buldunuz mu?” Hz. Ömer “Ruhu olmayan bedenlerle mi konuşuyorsun?” diye sorunca şöyle buyurdu: “Siz söylediklerimi onlardan daha iyi işitiyor değilsiniz.”'}
 ]};
+const NEWP={
+mekke:[
+{id:'tenim',n:'Ten’im ve Hz. Âişe Mescidi',a:'مسجد عائشة',la:21.4672,lo:39.7836,r:400,y:'632 · Veda Haccı',s:'Mekke’de bulunanların umre için ihrama girdiği en yakın Harem sınırı.',t:[
+'Burası Ten’im’dir. Mescid-i Haram’a yaklaşık yedi buçuk kilometre uzaklıkta, Harem bölgesinin Mekke’ye en yakın sınırıdır. Buradaki büyük mescide Hz. Âişe Mescidi denir.',
+'Mekke’de, yani Harem sınırları içinde bulunan biri umre yapmak isterse, ihrama girmek için Harem’in dışına çıkması gerekir. Bunun dayanağı Hz. Âişe’nin başından geçen bir olaydır.',
+'Veda Haccında Hz. Âişe yolda hayız oldu ve hac öncesinde yapmak istediği umreyi yapamadı. Hac bitince ağlayarak Peygamber Efendimize geldi ve “İnsanlar hem hac hem umre ile dönüyor, ben ise yalnız hacla dönüyorum” dedi. Peygamber Efendimiz onun gönlünü hoş tuttu ve kardeşi Abdurrahman bin Ebî Bekir’e, onu Ten’im’e götürmesini, oradan ihrama girip umre yapmasını söyledi. Hz. Âişe bu gece buradan ihrama girdi ve umresini yaptı.',
+'Bu olaydan dolayı Ten’im, Mekke’de kalan hacı ve umrecilerin ikinci bir umre için en çok tercih ettiği yer oldu. Mescidin içinde gusül ve abdest için geniş bölümler vardır; Mescid-i Haram’dan buraya otobüs ve taksiyle kolayca gelinir.'],
+d:'Umre için ihrama girecekseniz otelinizde gusledip ihram örtülerini giyebilir, burada iki rekât ihram namazı kılarak niyet edebilirsiniz: “Allah’ım, umre yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle.” Ardından telbiye getirmeye başlarsınız. Umrenin ayrıntılı adımları için uygulamadaki Umre bölümüne bakın.',
+k:'Mekke’deyken birden fazla umre yapmanın daha faziletli mi yoksa o vakti tavafla geçirmenin mi daha faziletli olduğu konusunda âlimler farklı görüşler belirtmiştir. Pek çok âlim, Mescid-i Haram’da çokça tavaf etmeyi de güzel bir ibadet olarak tavsiye eder.'},
+{id:'cirane',n:'Ci’râne',a:'الجعرانة',la:21.5650,lo:39.9580,r:800,y:'630 · Huneyn dönüşü',s:'Huneyn ganimetlerinin dağıtıldığı, Peygamber Efendimizin ihrama girip gece umre yaptığı yer.',t:[
+'Ci’râne, Mekke’nin kuzeydoğusunda, yaklaşık yirmi beş kilometre uzaklıkta bir vadidir. Harem sınırının dışında kaldığı için bugün de umre için ihrama girilen yerlerden biridir.',
+'Hicretin sekizinci yılında, Mekke’nin fethinden hemen sonra Hevâzin ve Sakîf kabileleri büyük bir orduyla Müslümanların üzerine yürüdü. Huneyn vadisinde yapılan savaşta Müslümanlar önce sayılarının çokluğuna güvendiler ve bozguna uğradılar. Peygamber Efendimiz yerinden kıpırdamadı ve “Ben peygamberim, bunda yalan yok” diyerek sahabeleri yeniden topladı. Sonunda zafer kazanıldı. Tevbe suresi bu günü anlatır: “Huneyn gününü hatırlayın; hani çokluğunuz sizi böbürlendirmişti de size hiçbir faydası olmamıştı.”',
+'Savaşın çok büyük ganimetleri ve esirleri burada, Ci’râne’de toplandı. Peygamber Efendimiz ganimetin büyük kısmını İslam’a yeni girmiş Mekkelilerin ve kabile reislerinin gönüllerini kazanmak için onlara dağıttı. Ensara ise bu dağıtımdan pay düşmedi. Ensarın bazı gençleri buna üzüldü.',
+'Peygamber Efendimiz Ensarı bir çadırda topladı ve onlara şöyle seslendi: “Ey Ensar! Ben size geldiğimde yolunu şaşırmış değil miydiniz, Allah sizi benimle hidayete erdirdi. Birbirinize düşman değil miydiniz, Allah kalplerinizi birleştirdi. Siz isteseydiniz şöyle derdiniz: Sen bize yalanlanmış olarak geldin, biz seni tasdik ettik; yardımsız geldin, biz sana yardım ettik. İnsanlar koyunlarla, develerle dönerken, siz Resûlullah ile birlikte yurdunuza dönmek istemez misiniz? Bütün insanlar bir vadiye, Ensar başka bir vadiye gitse, ben Ensarın gittiği vadiye giderim.” Ensar sakalları ıslanana kadar ağladı ve “Payımız olarak Resûlullah’a razıyız” dediler.',
+'Bu sırada Hevâzin’den bir heyet gelip Müslüman olduklarını bildirdi ve esirlerinin geri verilmesini istedi. Peygamber Efendimiz kendi payına düşen esirleri hemen serbest bıraktı; sahabeler de onu izledi ve altı bin esir ailesine kavuştu. Esirler arasında Peygamber Efendimizin süt kardeşi Şeymâ da vardı; onu tanıyınca ridasını yere serip üzerine oturttu ve ikramda bulundu.',
+'Peygamber Efendimiz Ci’râne’den ayrılmadan önce gece buradan ihrama girdi, Mekke’ye gidip umresini yaptı ve sabah olmadan yine Ci’râne’ye döndü. Bu umreye Ci’râne umresi denir.'],
+d:'Ci’râne Mescidi’nde ihram için iki rekât namaz kılınıp umreye niyet edilebilir. Ten’im’den daha uzak olduğu için daha sakindir. Burada Ensarın sadakatini ve Peygamber Efendimizin cömertliğini tefekkür etmek güzel olur.',
+k:'Peygamber Efendimiz hayatında dört umre yapmıştır: Hudeybiye umresi (Kâbe’ye ulaşamamış ama umre sevabı almıştır), ertesi yılki kaza umresi, Ci’râne umresi ve Veda Haccı ile birlikte yaptığı umre.'},
+{id:'hudeybiye',n:'Hudeybiye',a:'الحديبية',la:21.4440,lo:39.6170,r:800,y:'628 · Hudeybiye Antlaşması',s:'Rıdvan Biatı’nın yapıldığı ve Kur’an’ın “apaçık fetih” dediği antlaşmanın imzalandığı yer.',t:[
+'Burası Hudeybiye’dir; bugün Şümeysî adıyla bilinir. Mekke’nin batısında, Cidde yolu üzerinde, Harem sınırındadır.',
+'Hicretin altıncı yılında Peygamber Efendimiz bir rüya gördü: sahabeleriyle birlikte Kâbe’yi tavaf ediyor, başlarını tıraş ediyorlardı. Bunun üzerine bin dört yüz kadar sahabeyle umre için yola çıktı. Silah olarak yalnızca kınındaki kılıçları vardı; kurbanlık develeri işaretlenmişti. Savaş değil ibadet niyetiyle geldiklerini herkes görüyordu.',
+'Kureyş onları Mekke’ye sokmamaya karar verdi. Peygamber Efendimiz Hudeybiye’de konakladı ve Mekke’ye Hz. Osman’ı elçi olarak gönderdi. Kureyş Hz. Osman’a “İstersen sen tavaf et” dedi; o ise “Resûlullah tavaf etmeden ben tavaf etmem” diye cevap verdi. Hz. Osman’ın dönüşü gecikince öldürüldüğü haberi yayıldı.',
+'Bunun üzerine Peygamber Efendimiz bir ağacın altında oturdu ve sahabelerden, gerekirse ölünceye kadar savaşacaklarına dair biat aldı. Hz. Osman orada olmadığı için kendi elini diğer elinin üzerine koyup “Bu da Osman’ın biatıdır” dedi. Buna Rıdvan Biatı denir. Fetih suresinde şöyle buyrulur: “Andolsun ki Allah, ağacın altında sana biat ederlerken mü’minlerden razı olmuştur.”',
+'Sonra Kureyş’in elçisi Süheyl bin Amr geldi ve antlaşma yazılmaya başlandı. Hz. Ali “Bismillâhirrahmânirrahîm” yazınca Süheyl itiraz etti: “Rahmân’ı tanımayız, Bismikellâhümme yaz.” Peygamber Efendimiz kabul etti. “Bu, Allah’ın Resûlü Muhammed’in antlaşmasıdır” yazılınca Süheyl yine itiraz etti: “Senin Allah’ın Resûlü olduğunu kabul etseydik seninle savaşmazdık.” Hz. Ali bu kelimeyi silmeye elinin varmadığını söyleyince Peygamber Efendimiz yerini gösterilmesini istedi ve kendi eliyle sildi.',
+'Antlaşmaya göre Müslümanlar o yıl geri dönecek, ertesi yıl üç gün için umreye gelebilecekti; on yıl savaş yapılmayacaktı; Mekke’den Medine’ye kaçan biri geri verilecek, ama Medine’den Mekke’ye gelen geri verilmeyecekti. Tam o sırada Süheyl’in oğlu Ebû Cendel, ayaklarındaki zincirlerle Müslümanların yanına sığındı. Antlaşma gereği geri verilmesi gerekiyordu. Peygamber Efendimiz ona sabretmesini, Allah’ın bir çıkış yolu açacağını söyledi. Bu sahne sahabeleri derinden yaraladı.',
+'Hz. Ömer dayanamayıp Peygamber Efendimize geldi: “Biz hak üzere değil miyiz? Neden dinimizde bu alçaltıcı şartları kabul ediyoruz?” Peygamber Efendimiz “Ben Allah’ın Resûlüyüm, O’na isyan etmem, O bana yardım edecektir” buyurdu. Hz. Ömer aynı soruları Hz. Ebû Bekir’e sordu, aynı cevabı aldı. Ömrü boyunca o gün söylediklerinden pişmanlık duyup sadaka verdiği rivayet edilir.',
+'Peygamber Efendimiz sahabelere kurbanlarını kesip tıraş olmalarını söyledi; ama hüzünden kimse kalkmadı. Çadırına girip durumu eşi Ümmü Seleme’ye anlattı. Ümmü Seleme şöyle dedi: “Ya Resûlallah, kimseyle konuşma; çık, kurbanını kes ve berberini çağırıp tıraş ol.” Peygamber Efendimiz öyle yaptı. Onu gören sahabeler hemen kalkıp kurbanlarını kestiler ve birbirlerini tıraş ettiler.',
+'Medine’ye dönerken yolda Fetih suresi indi: “Biz sana apaçık bir fetih verdik.” Sahabeler “Bu mu fetih?” diye şaşırdılar. Ama barış ortamında İslam hızla yayıldı; iki yıl içinde Müslüman olanların sayısı önceki on dokuz yıldakinden fazla oldu. Kureyş antlaşmayı bozunca, iki yıl sonra Mekke savaşsız denecek şekilde fethedildi.'],
+d:'Hudeybiye bugün Harem sınırında olduğu için bazı umreciler ihrama buradan da girer. Bölgede eski Hudeybiye mescidinin kalıntıları ve yeni bir mescit bulunur. Burada Fetih suresinin ilk ayetlerini ve on sekizinci ayetini okumak bu yerin hikâyesini Kur’an’dan dinlemek olur.',
+k:'Rıdvan Biatı’nın yapıldığı ağaç bir süre sonra bilinmez oldu. Hz. Ömer döneminde bazı insanların teberrüken bir ağacın altında namaz kılmaya başladığını duyan Hz. Ömer, yanlış bir inanışa yol açmasın diye o ağacın kesilmesini emrettiği rivayet edilir.'},
+{id:'taif',n:'Taif',a:'الطائف',la:21.2703,lo:40.4158,r:8000,y:'619 · Taif yolculuğu',s:'Peygamber Efendimizin taşlandığı, Addâs’la karşılaştığı ve meşhur Taif duasını yaptığı şehir.',t:[
+'Taif’e hoş geldiniz. Mekke’nin güneydoğusunda, yaklaşık doksan kilometre uzaklıkta, deniz seviyesinden bin yedi yüz metre kadar yüksekte, serin havası, bağları ve gül bahçeleriyle bilinen bir şehirdir. O dönemde Sakîf kabilesinin yurduydu.',
+'Peygamberliğin onuncu yılında, Hüzün yılında amcası Ebû Tâlib ve Hz. Hatice vefat edince Kureyş’in eziyetleri arttı. Peygamber Efendimiz, belki destek bulurum umuduyla azatlısı Zeyd bin Hârise ile birlikte yaya olarak Taif’e geldi. On gün kadar burada kaldı ve Sakîf’in ileri gelenlerini İslam’a davet etti.',
+'Ama Sakîf’in reisleri onu en ağır sözlerle reddetti. Biri “Allah seni mi peygamber olarak gönderdi?” diyerek alay etti. Daha da kötüsü, şehrin ayak takımını ve çocuklarını peşine taktılar. Bunlar yolun iki yanına dizilip Peygamber Efendimizi taşladılar. Mübarek ayakları kanadı; Zeyd bin Hârise onu korumaya çalışırken başından yaralandı.',
+'Sonunda Mekkeli Utbe ve Şeybe kardeşlere ait bir bağa sığındı ve bir asmanın gölgesine oturdu. Orada ellerini kaldırıp, Taif duası olarak bilinen şu duayı yaptı: “Allah’ım! Güçsüzlüğümü, çaresizliğimi ve insanlar nazarında hor görülüşümü sana arz ederim. Ey merhametlilerin en merhametlisi! Sen zayıfların Rabbisin, benim de Rabbimsin. Beni kime bırakıyorsun? Eğer bana karşı öfkeli değilsen, çektiklerime hiç aldırmam. Fakat senin afiyetin benim için daha geniştir.”',
+'Bağın sahipleri onu bu halde görünce acıdılar ve Hristiyan köleleri Addâs ile bir tabak üzüm gönderdiler. Peygamber Efendimiz “Bismillah” diyerek üzümü yemeye başladı. Addâs şaşırdı: “Bu memleketin insanları böyle bir söz söylemez.” Peygamber Efendimiz onun nereli olduğunu sordu. “Ninovalıyım” deyince “Salih kul Yunus bin Mettâ’nın memleketinden” dedi. Addâs “Sen Yunus’u nereden biliyorsun?” diye sorunca şöyle buyurdu: “O benim kardeşimdir. O bir peygamberdi, ben de peygamberim.” Addâs onun başını, ellerini ve ayaklarını öpmeye başladı ve iman etti.',
+'Peygamber Efendimiz Mekke’ye dönerken Cebrail aleyhisselam yanında dağlar meleğiyle geldi. Melek şöyle dedi: “İstersen Mekke’nin iki yanındaki şu iki dağı onların üzerine kapatayım.” Peygamber Efendimiz ise şöyle cevap verdi: “Hayır. Ben Allah’ın onların soyundan, yalnızca Allah’a ibadet eden ve O’na hiçbir şeyi ortak koşmayan insanlar çıkarmasını umarım.” Hz. Âişe’nin anlattığına göre Peygamber Efendimiz, hayatının en zor gününün Uhud değil, Taif günü olduğunu söylemiştir.',
+'Dualar boşa gitmedi. Hicretin dokuzuncu yılında Sakîf’ten bir heyet Medine’ye gelip Müslüman oldu. Bugün Taif, Müslümanların yaşadığı ve Peygamber Efendimizin sevgisiyle anılan bir şehirdir. Peygamber Efendimizin amcasının oğlu, büyük âlim Abdullah bin Abbas da ömrünün sonunda Taif’e yerleşti ve burada vefat etti; onun adını taşıyan mescit şehrin en önemli mescididir.'],
+d:'Taif’e genellikle Mekke’den günübirlik gidilir; yol dağlardan kıvrılarak çıkar ve manzarası çok güzeldir. Abdullah bin Abbas Mescidi, Addâs Mescidi’nin bulunduğu bölge ve Taif’in gül bahçeleri ziyaret edilebilir. Taif’e yakın Karnü’l-Menâzil, yani Seylü’l-Kebîr, Necid yönünden gelenlerin mîkâtıdır; Taif’ten Mekke’ye umre için gidiyorsanız ihrama orada girmeniz gerekir. Burada Taif duasını okumak, sıkıntılı anlarda sabrı ve affediciliği tefekkür etmek için en güzel yerdir.',
+k:'Taif gülü dünyaca ünlüdür; her bahar yüz binlerce gül toplanır ve Kâbe’nin yıkanmasında kullanılan gül suyunun bir kısmının buradan geldiği söylenir.'}
+],
+medine:[
+{id:'icabe',n:'İcâbe Mescidi',a:'مسجد الإجابة',la:24.4736,lo:39.6155,r:150,y:'Medine dönemi',s:'Peygamber Efendimizin ümmeti için üç dilekte bulunduğu, ikisinin kabul olduğu mescit.',t:[
+'Mescid-i Nebevî’nin kuzeydoğusunda, Bakî’nin kuzeyinde bulunan bu mescide İcâbe Mescidi denir. İcâbe, duanın kabulü demektir. Eskiden Muâviye oğulları mescidi diye bilinirdi.',
+'Sa’d bin Ebî Vakkâs’ın anlattığına göre bir gün Peygamber Efendimiz bu mescide girdi, iki rekât namaz kıldı ve uzun uzun dua etti. Sonra sahabelere dönüp şöyle buyurdu: “Rabbimden üç şey istedim; ikisini verdi, birini vermedi. Ümmetimi kıtlıkla helak etmemesini istedim, bunu verdi. Ümmetimi suda boğarak helak etmemesini istedim, bunu verdi. Aralarında birbirleriyle savaşmamalarını istedim, bunu vermedi.” Bu hadis Müslim’de geçer.',
+'Bu hadis, Peygamber Efendimizin ümmetine olan şefkatini ve bize bıraktığı önemli bir uyarıyı içerir: Müslümanları en çok yaralayacak şey dışarıdan gelen felaketler değil, kendi aralarındaki ayrılıklar ve kavgalardır. Bu yüzden kardeşliği korumak, kırgınlıkları onarmak büyük bir ibadettir.'],
+d:'Burada iki rekât namaz kılıp ümmetin birliği, Müslümanlar arasındaki kırgınlıkların giderilmesi için dua etmek bu yerin hatırasına çok uygundur. Hucurât suresinin “Mü’minler ancak kardeştir; öyleyse kardeşlerinizin arasını düzeltin” ayetini okuyabilirsiniz.',
+k:'Peygamber Efendimiz her peygamberin kabul edilmiş özel bir duası olduğunu, kendisinin bu duayı kıyamet günü ümmetine şefaat etmek için sakladığını haber vermiştir.'},
+{id:'ebuzer',n:'Ebû Zer (Secde) Mescidi',a:'مسجد أبي ذر',la:24.4797,lo:39.6106,r:150,y:'Medine dönemi',s:'Peygamber Efendimizin uzun bir şükür secdesi yaptığı yer.',t:[
+'Mescid-i Nebevî’nin kuzeyinde, Uhud yolu üzerindeki bu küçük mescide Ebû Zer Mescidi ya da Secde Mescidi denir.',
+'Abdurrahman bin Avf’ın anlattığına göre bir gün Peygamber Efendimiz bu bölgedeki bir hurmalığa girdi, kıbleye yöneldi ve secdeye kapandı. Secdesi o kadar uzun sürdü ki Abdurrahman bin Avf, Allah onun ruhunu aldı diye korktu. Yaklaşıp baktı. Peygamber Efendimiz başını kaldırınca ne olduğunu sordu.',
+'Peygamber Efendimiz şöyle buyurdu: “Cebrail bana geldi ve şu müjdeyi verdi: Allah buyuruyor ki, kim sana salavat getirirse ben de ona rahmet ederim; kim sana selam verirse ben de ona selam veririm. Bunun için Allah’a şükür secdesi yaptım.” Bu rivayet Ahmed bin Hanbel’in Müsned’inde geçer.',
+'Mescidin bu olaydan dolayı Secde Mescidi adını aldığı, Ebû Zer adının ise bölgede yaşayan sahabe Ebû Zer el-Gıfârî’ye nispetle sonradan yaygınlaştığı söylenir.'],
+d:'Burada iki rekât namaz kılıp bol bol salavat getirmek bu yerin hikâyesine en uygun ibadettir. Kısa bir salavat: “Allâhümme salli alâ Muhammedin ve alâ âli Muhammed.” Bir nimete kavuştuğunuzda ya da bir sıkıntıdan kurtulduğunuzda şükür secdesi yapmak da Peygamber Efendimizin sünnetidir.',
+k:'Kur’an’da Ahzâb suresinde şöyle buyrulur: “Şüphesiz Allah ve melekleri Peygamber’e salat ederler. Ey iman edenler, siz de ona salat edin ve tam bir teslimiyetle selam verin.”'},
+{id:'sukya',n:'Sukyâ Mescidi',a:'مسجد السقيا',la:24.4705,lo:39.5935,r:200,y:'624 · Bedir’e çıkış',s:'Bedir’e giderken ordunun teftiş edildiği ve Medine için dua edilen yer.',t:[
+'Bu küçük kubbeli mescit Sukyâ Mescidi’dir; bugün Medine tren istasyonunun yakınında kalır. Sukyâ, Sa’d bin Ebî Vakkâs’a ait bir kuyunun adıydı.',
+'Hicretin ikinci yılında Peygamber Efendimiz Bedir’e çıkarken ordusunu burada topladı ve teftiş etti. Savaşmak için çok genç olanları geri çevirdi. Abdullah bin Ömer, Usâme bin Zeyd gibi on üç on dört yaşındaki gençler, Bedir’e katılmak için yalvarmalarına rağmen geri gönderildiler. Sa’d bin Ebî Vakkâs’ın küçük kardeşi Umeyr, geri çevrilmemek için askerlerin arasına saklanmıştı; Peygamber Efendimiz onun ağlamasına dayanamayıp izin verdi. Umeyr Bedir’de şehit oldu.',
+'Hz. Ali’nin anlattığına göre Peygamber Efendimiz burada abdest aldı, kıbleye döndü ve Medine için şöyle dua etti: “Allah’ım, İbrahim senin kulun ve dostundu; Mekke halkı için dua etti. Ben de senin kulun ve elçinim; Medine halkı için dua ediyorum. Onların müddüne ve sâına, yani ölçeklerine bereket ver; Mekke’ye verdiğinin iki katını ver.” Bu rivayet Tirmizî’de geçer.'],
+d:'Mescit genellikle kapalıdır ama dışarıdan görülebilir. Burada Medine ve Medine halkı için, ayrıca kendi şehriniz ve sevdikleriniz için bereket duası yapmak güzel olur.',
+k:'Peygamber Efendimiz başka bir hadiste “Medine, bilseler, onlar için daha hayırlıdır. Kim Medine’nin sıkıntılarına sabrederse kıyamet günü ona şefaatçi ya da şahit olurum” buyurmuştur.'}
+]};
+const TOURS=[
+{id:'haram',n:'Kâbe ve Mescid-i Haram içi',s:'Tavaf alanından başlayıp Kâbe’nin çevresindeki ve mescidin yakınındaki önemli yerler. Her durakta önce yeri nasıl bulacağınız, sonra orada yaşananlar anlatılır.',stops:[
+{n:'Kâbe’yi ilk görüş',w:'Mescide hangi kapıdan girerseniz girin, revakları geçip tavaf alanına baktığınızda Kâbe karşınıza çıkar. Mümkünse ilk bakışta durun.',t:[
+'Kâbe’yi ilk gördüğünüz an, ömrünüzün en unutulmaz anlarından biri olabilir. Asırlardır milyarlarca Müslümanın günde beş vakit yöneldiği yer şimdi gözlerinizin önünde.',
+'Bu anda dua etmek müstehaptır. Kesin bir dua lafzı olmamakla birlikte, Hz. Ömer’in Kâbe’yi görünce “Allah’ım, sen selamsın, selamet sendendir; Rabbimiz, bizi selametle yaşat” dediği nakledilir. Kendi dilinizle, kalbinizden geçeni isteyin.']},
+{n:'Hacerü’l-Esved',w:'Kâbe’nin kapısına baktığınızda, kapının sol tarafındaki köşededir; gümüş bir çerçeve içindedir. Karşısındaki revakın duvarında tavafın başladığı yeri gösteren yeşil bir ışık bulunur.',t:[
+'Hacerü’l-Esved, yani siyah taş, Kâbe’nin doğu köşesine yaklaşık bir buçuk metre yükseklikte yerleştirilmiştir. Tavaf burada başlar ve burada biter. Taş bugün birkaç parça halindedir ve gümüş bir çerçeveyle bir arada tutulur.',
+'Peygamber Efendimiz bu taşı öpmüş, öpemediğinde elindeki değnekle dokunup değneği öpmüş, ona da ulaşamadığında uzaktan elle işaret etmiştir. Hz. Ömer taşı öperken şöyle demiştir: “Biliyorum ki sen bir taşsın; ne zarar verebilirsin ne fayda. Eğer Resûlullah’ın seni öptüğünü görmeseydim seni öpmezdim.” Bu söz, bu taşa duyulan saygının bir puta tapma değil, Peygamber’e uyma olduğunu öğretir.',
+'Peygamberlik gelmeden önce Kureyş Kâbe’yi yeniden yaptığında bu taşı yerine kimin koyacağı konusunda kabileler kavganın eşiğine gelmiş, genç Muhammed taşı bir örtüye koyup bütün kabilelere birlikte kaldırtmış ve kendi eliyle yerine yerleştirmişti.']},
+{n:'Kâbe kapısı ve Mültezem',w:'Hacerü’l-Esved’in hemen sağında, yerden yaklaşık iki metre yüksekte, altın kaplı büyük kapı. Hacerü’l-Esved ile kapı arasındaki iki metrelik duvara Mültezem denir.',t:[
+'Kâbe’nin kapısı, bugün saf altınla kaplıdır. Kapının yüksekte olmasının sebebinin, Kureyş’in Kâbe’ye kimin gireceğini kendi kontrol etmek istemesi olduğu rivayet edilir. Peygamber Efendimiz Hz. Âişe’ye, kavmi yeni Müslüman olmasaydı Kâbe’yi yıkıp Hz. İbrahim’in temelleri üzerine yeniden yapacağını, yere bitişik doğuda ve batıda iki kapı açacağını söylemiştir.',
+'Mekke fethedildiği gün Peygamber Efendimiz Kâbe’nin anahtarını Osman bin Talha’dan istedi, içeri girdi, putları ve resimleri temizletti ve içeride namaz kıldı. Çıktığında Nisâ suresinin “Allah size emanetleri ehline vermenizi emreder” ayeti indi ve anahtarı yine Osman bin Talha’ya verip şöyle dedi: “Alın bunu ey Talha oğulları, ebediyen sizde kalsın; onu sizden ancak zalim biri alır.” Anahtar bugün hâlâ Şeybe ailesinin elindedir.',
+'Mültezem, “sarılınan yer” demektir. Sahabeler burada göğüslerini, yüzlerini ve kollarını Kâbe’nin duvarına dayayarak dua ederlerdi. Duaların kabul olduğu yerlerden biridir.']},
+{n:'Makam-ı İbrahim',w:'Kâbe kapısının tam karşısında, tavaf alanının içinde, altın renkli ve camlı küçük bir mahfaza.',t:[
+'Bu mahfazanın içinde, Hz. İbrahim’in Kâbe’nin duvarlarını yükseltirken üzerine çıktığı taş bulunur. Taşın üzerinde iki ayak izi görülür; asırlar boyunca dokunulmaktan aşınmıştır.',
+'Kur’an’da Bakara suresinde şöyle buyrulur: “Makam-ı İbrahim’den kendinize bir namaz yeri edinin.” Bu ayet, Hz. Ömer’in “Ya Resûlallah, Makam-ı İbrahim’i namazgâh edinsek” dileği üzerine inmiştir. Bu yüzden tavaftan sonraki iki rekât namaz, mümkünse Makam’ın arkasında kılınır.',
+'Rivayete göre Makam’ın taşı başlangıçta Kâbe’nin duvarına bitişikti; Hz. Ömer döneminde tavaf edenlere yer açmak için bugünkü yerine çekildi.']},
+{n:'Hicr-i İsmail (Hatîm)',w:'Kâbe’nin kapısına bakarken sağ tarafa, köşeyi dönünce görülen, yarım daire şeklinde, bel hizasında beyaz mermer bir duvarla çevrili alan.',t:[
+'Bu yarım daire şeklindeki alan aslında Kâbe’nin bir parçasıdır. Kureyş, Peygamberlikten önce Kâbe’yi yeniden yaptığında, inşaata yalnızca helal kazanç koymaya karar vermişti. Faiz, haksız kazanç ve zulümle elde edilen mallar kabul edilmedi. Helal para yetmeyince bu bölümü çatının dışında bıraktılar ve etrafına alçak bir duvar çektiler.',
+'Hz. Âişe Kâbe’nin içinde namaz kılmak istediğini söyleyince Peygamber Efendimiz onu elinden tutup Hicr’e götürdü ve “Kâbe’ye girmek istiyorsan burada namaz kıl; burası Kâbe’nin bir parçasıdır” buyurdu. Bu yüzden tavaf, Hicr’in içinden değil, dışından dolaşılarak yapılır.',
+'Bir rivayete göre Hz. İsmail ve annesi Hz. Hacer bu bölgede medfundur. Hatîm adının, “kırılmış, ayrılmış” anlamından geldiği söylenir.']},
+{n:'Mîzâb-ı Rahmet',w:'Hicr-i İsmail’in tam üstünde, Kâbe’nin çatısından dışarı uzanan altın oluk.',t:[
+'Kâbe’nin damına yağan yağmur suyu bu oluktan Hicr-i İsmail’in içine akar. Buna Mîzâb-ı Rahmet, yani rahmet oluğu denir. Yağmurlu bir günde oluktan akan suyun altında durmak isteyen insanların kalabalığı görülmeye değer bir manzaradır.',
+'Oluğun altı duaların kabul olduğu yerlerden biri olarak bilinir. Oluk asırlar içinde birçok kez yenilenmiş, Osmanlı döneminde de altından yapılarak gönderilmiştir.']},
+{n:'Rükn-i Yemânî',w:'Hacerü’l-Esved’den bir önceki köşe; tavafta Kâbe’nin dördüncü köşesi. Yemen yönüne baktığı için bu adı almıştır.',t:[
+'Kâbe’nin dört köşesinin her birinin bir adı vardır: Hacerü’l-Esved köşesi, Irak köşesi, Şam köşesi ve Yemen köşesi. Bunlardan sadece Hacerü’l-Esved ile Rükn-i Yemânî, Hz. İbrahim’in koyduğu temeller üzerinde durur; bu yüzden Peygamber Efendimiz yalnız bu ikisine dokunmuştur.',
+'Peygamber Efendimiz Rükn-i Yemânî’ye eliyle dokunur, ama öpmezdi. Kalabalıkta dokunamıyorsanız işaret etmeden geçmek sünnete uygundur.',
+'Rükn-i Yemânî ile Hacerü’l-Esved arasında Peygamber Efendimiz şu duayı okurdu: “Rabbenâ âtinâ fi’d-dünyâ haseneten ve fi’l-âhirati haseneten ve kınâ azâbe’n-nâr.” Yani: “Rabbimiz, bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.”']},
+{n:'Zemzem kuyusu',w:'Kuyunun ağzı, Kâbe’nin doğusunda, tavaf alanının zemininin altında kalır ve kapatılmıştır. Zemzem suyunu mescidin her yerindeki soğuk ve normal su tanklarından içebilirsiniz.',t:[
+'Zemzem, Hz. Hacer ile bebek İsmail için çıkan sudur. Kuyunun ağzı eskiden tavaf alanında, üzeri kubbeli bir bina içinde görülebiliyordu; tavaf eden insanlara yer açmak için zeminin altına alındı. Bugün su pompalarla çekilip mescidin her yanına dağıtılır.',
+'Peygamber Efendimiz Zemzem için “O, doyurucu bir yiyecek ve hastalığa şifadır” ve “Zemzem suyu ne niyetle içilirse onun içindir” buyurmuştur. Zemzem’i ayakta, kıbleye dönerek, üç yudumda, besmeleyle içmek ve içerken dua etmek güzeldir.',
+'İbn Abbas’ın Zemzem içerken şöyle dua ettiği nakledilir: “Allah’ım, senden faydalı ilim, bol rızık ve her hastalıktan şifa dilerim.”']},
+{n:'Osmanlı revakları',w:'Tavaf alanını çevreleyen, küçük kubbeli, sütunlu en iç sıradaki eski revaklar. Yeni genişleme bölümlerinin önünde, Kâbe’ye en yakın galeridir.',t:[
+'Tavaf alanını çevreleyen bu kubbeli revaklar, mescidin bugün ayakta kalan en eski bölümüdür. On altıncı yüzyılda Osmanlı padişahları İkinci Selim ve Üçüncü Murad döneminde, Mimar Sinan’ın planlarıyla yenilenmiştir. O zamana kadar ahşap olan çatılar taş kubbelerle değiştirildi.',
+'Son büyük genişlemede bu revaklar sökülmüş, taşları numaralandırılıp aslına uygun olarak yeniden kurulmuştur. Sütunlardaki ve kubbelerdeki hat yazılarının bir kısmı Osmanlı dönemindendir. Mescidin yüz binlerce kişiyi alan dev genişleme binaları arasında bu revaklar, asırlık bir hatıra olarak Kâbe’nin etrafında durmaktadır.']},
+{n:'Safa tepesi ve Dârü’l-Erkam',w:'Kâbe’den bakınca Hacerü’l-Esved köşesinin karşısında, mescidin doğu tarafında. “Safa” yazan tabelaları ve sa’y galerisinin başlangıcını takip edin.',t:[
+'Safa tepesinin kayalık kısmı bugün hâlâ görülebilir. Hz. Hacer bu tepeden su aramak için koşmaya başladı; Peygamber Efendimiz de bu tepeye çıkarak Kureyş’i ilk kez açıkça İslam’a davet etti.',
+'Safa’nın hemen yakınında Dârü’l-Erkam vardı. Mekke’nin zor yıllarında ilk Müslümanlar burada gizlice toplanır, Kur’an öğrenirdi. Hz. Ömer’in burada Müslüman olduğu rivayet edilir. Ev bugün mescidin genişleme alanında kalmıştır.',
+'Safa ve Merve’nin hikâyesinin tamamını, Mekke sekmesindeki Safa ve Merve kartından dinleyebilirsiniz.']},
+{n:'Hz. Hatice’nin evi: Peygamber Efendimizin evi',w:'Merve tarafına yakın, bugün mescidin genişleme alanında kalan bir yerde olduğu nakledilir. Üzerinde bir işaret yoktur; Merve’ye vardığınızda bu duraktaki anlatımı dinleyebilirsiniz.',t:[
+'Peygamber Efendimiz, Hz. Hatice ile evlendikten sonra hicrete kadar yaklaşık yirmi sekiz yıl bu evde yaşadı. Çocuklarının çoğu, Hz. Fâtıma da bu evde dünyaya geldi. İlk vahiylerden sonra Hz. Hatice’nin onu teselli ettiği, Kur’an ayetlerinin pek çoğunun indiği ev burasıdır.',
+'Hz. Hatice bu evde vefat etti. Hicretten sonra ev bir süre boş kaldı, sonra Hz. Ali’nin kardeşi Akîl’in eline geçti. İslam tarihinde uzun süre mescit olarak kullanıldı ve ziyaret edildi.',
+'Mescid-i Haram’ın genişletilmesi sırasında bu ev de genişleme alanında kaldı. Âlimlerin bir kısmı kalıntılarının hâlâ zemin altında olduğunu söyler. Burada, Peygamber Efendimizin en zor yıllarını paylaşan, ona ilk inanan Hz. Hatice’yi rahmetle anabilirsiniz.']},
+{n:'Ebû Kubeys Dağı',w:'Safa tepesinin hemen arkasında, doğuda yükselen dağ. Bugün üzerinde büyük saray binaları vardır; mescidin doğu tarafındaki avludan görülebilir.',t:[
+'Ebû Kubeys, Mekke’nin en eski dağlarından biridir. Bir rivayete göre Hz. İbrahim Kâbe’yi bitirdikten sonra bu dağa çıkıp insanları hacca çağırdı. Allah, onun sesini kıyamete kadar gelecek bütün hacılara ulaştırdı. Hacıların “Lebbeyk”, yani “Buyur, geldim” demesi bu çağrıya cevaptır.',
+'Mekkeli müşrikler Peygamber Efendimizden bir mucize istediklerinde, Ay ikiye yarıldı. Rivayete göre Ay’ın bir parçası Ebû Kubeys’in, diğer parçası karşıdaki dağın üzerinde görüldü. Kamer suresi şöyle başlar: “Kıyamet yaklaştı ve Ay yarıldı.” Müşrikler yine de “Bu bir sihirdir” dediler.']}
+]},
+{id:'nebevi-ic',n:'Mescid-i Nebevî içi',s:'Bâbüsselâm’dan girip Ravza, minber, sütunlar, kabr-i şerif ve Suffe’yi dolaşan, mescidin doğu kapılarında biten bir tur.',stops:[
+{n:'Bâbüsselâm',w:'Mescidin batı tarafında, kıble duvarına yakın kapı. Kabr-i şerifi ziyaret yolu genellikle bu kapıdan başlar.',t:[
+'Bâbüsselâm, yani selam kapısı. Peygamber Efendimizin kabrini ziyaret edenler asırlardır mescide bu kapıdan girer, kıble duvarına paralel ilerleyerek Ravza’ya ve kabr-i şerife ulaşırlar.',
+'Mescide girerken sağ ayakla girilir ve şu dua okunur: “Bismillâh, vesselâtü vesselâmü alâ Resûlillâh. Allâhümme’ftah lî ebvâbe rahmetik.” Yani: “Allah’ın adıyla. Salat ve selam Allah’ın Resûlüne olsun. Allah’ım, bana rahmet kapılarını aç.” Ardından iki rekât tahiyyetü’l-mescid namazı kılmak sünnettir.']},
+{n:'Ravza',w:'Kıble duvarına yakın, minber ile kabr-i şerif arasında kalan, yeşil halılarla döşeli alan. Beyaz renkli, üzerinde yazılar olan sütunlarla belirgindir.',t:[
+'Peygamber Efendimiz şöyle buyurmuştur: “Evimle minberim arası cennet bahçelerinden bir bahçedir. Minberim de havzımın üzerindedir.” Bu alan yaklaşık yirmi iki metreye on beş metredir. Halılarının yeşil olması, onu mescidin kırmızı halılı diğer bölümlerinden ayırır.',
+'Burası Peygamber Efendimizin on yıl boyunca namaz kıldırdığı, sahabelere ders verdiği, vahiy geldiğinde ayetleri okuduğu, heyetleri kabul ettiği yerdir. Sahabelerin hepsi burada onun arkasında saf tutmuştur.',
+'Ravza’da namaz kılmak için genellikle önceden Nusuk uygulamasından randevu alınır ve süre sınırlıdır. Kurallar değişebilir; güncel durumu sorun. Sıranız geldiğinde iki rekât namaz kılın ve dua edin; başkalarına da yer açmak için uzun kalmayın.']},
+{n:'Mihrâb-ı Nebevî',w:'Ravza’nın içinde, kıble duvarının biraz gerisinde, minberin sol tarafındaki süslü mihrap.',t:[
+'Peygamber Efendimizin döneminde mescitte mihrap yoktu. O, kıble yönünde belirli bir yerde durup namaz kıldırırdı. Bu mihrap, sonraki asırlarda onun namaz kıldırdığı yeri belirtmek için yapılmıştır.',
+'Peygamber Efendimizin secde ettiği yerin, mihrabın içinde, ayaklarının bastığı yerin ise biraz gerisinde olduğu söylenir. Bugün mescidin imamı daha öndeki, Osmanlı döneminde yapılan büyük mihrapta namaz kıldırır.']},
+{n:'Minber',w:'Ravza’nın batı ucunda, kıble duvarının önündeki yüksek, beyaz mermer, merdivenli minber.',t:[
+'Peygamber Efendimizin minberi üç basamaklı, ılgın ağacından yapılmış basit bir minberdi. Hutbe okurken en üst basamakta otururdu. Halife olunca Hz. Ebû Bekir, saygısından bir basamak aşağıda, Hz. Ömer de bir basamak daha aşağıda oturmuştur.',
+'Minber yapılmadan önce Peygamber Efendimiz bir hurma kütüğüne dayanarak hutbe okurdu. Minbere ilk çıktığı gün kütükten bir çocuğun ağlaması gibi bir inleme duyuldu; Peygamber Efendimiz inip onu kucaklayınca sustu.',
+'Bugün gördüğünüz mermer minber, 1590 yılında Osmanlı padişahı Üçüncü Murad tarafından hediye edilmiştir; dört yüz yılı aşkın süredir burada hutbe okunmaktadır.']},
+{n:'Ravza’nın sütunları',w:'Ravza’daki beyaz sütunların üst kısmında yeşil zemin üzerine her birinin adı yazılıdır. Kabr-i şerife doğru ilerlerken bunları görebilirsiniz.',t:[
+'Hannâne sütunu, Peygamber Efendimizin hutbe okurken dayandığı ve minber yapılınca inleyen hurma kütüğünün yerini gösterir.',
+'Âişe sütunu, Peygamber Efendimizin bir süre burada namaz kıldığı yeri gösterir. Hz. Âişe, “Burayı bilseler, kura çekerek yer kapışırlardı” dediği için bu sütuna Kur’a sütunu da denir.',
+'Ebû Lübâbe sütunu, yani tövbe sütunu: Sahabe Ebû Lübâbe bir hatasından pişmanlık duyunca kendini bu sütuna bağladı ve tövbesi kabul edilene kadar ayrılmayacağına yemin etti. Günler sonra tövbesinin kabul edildiğini bildiren ayet indi ve Peygamber Efendimiz onu kendi eliyle çözdü.',
+'Serîr sütunu, Peygamber Efendimizin itikâfa girdiğinde yatağının konduğu yeri gösterir. Haras ya da Ali sütunu, Hz. Ali’nin Peygamber Efendimizi korumak için nöbet tuttuğu yeri gösterir. Vüfûd sütunu ise Peygamber Efendimizin dışarıdan gelen heyetleri kabul ettiği yeri gösterir.']},
+{n:'Hücre-i Saâdet: Kabr-i şerif',w:'Ravza’nın doğu tarafında, kalın altın ve yeşil renkli parmaklıklarla çevrili bölüm. Ziyaret yolu sizi bu parmaklıkların önünden geçirir.',t:[
+'Bu parmaklıkların arkasında Hz. Âişe’nin odası vardır. Peygamber Efendimiz bu odada vefat etti ve buraya defnedildi. Yanında, biraz geride Hz. Ebû Bekir, onun da biraz gerisinde Hz. Ömer yatmaktadır. Parmaklıklardaki üç yuvarlak pencere, sırasıyla bu üç kabrin hizasını gösterir.',
+'Kabr-i şerifin önünden geçerken sesi yükseltmemek gerekir. Hucurât suresinde şöyle buyrulur: “Ey iman edenler! Seslerinizi Peygamber’in sesinin üstüne yükseltmeyin.” Âlimler, bu edebin onun kabri başında da geçerli olduğunu söylemiştir.',
+'Önce Peygamber Efendimize selam verilir: “Esselâmü aleyke yâ Resûlallah. Esselâmü aleyke yâ Habîballah.” Sonra bir adım sağa geçilip Hz. Ebû Bekir’e, bir adım daha geçilip Hz. Ömer’e selam verilir. Peygamber Efendimiz “Bana selam veren herkese Allah ruhumu iade eder de onun selamını alırım” buyurmuştur.',
+'Bu odanın içinde dördüncü bir kabir yeri olduğu ve Hz. İsa’nın yeryüzüne inişinden sonra vefat edince oraya defnedileceği rivayet edilir.']},
+{n:'Hz. Fâtıma’nın evinin yeri',w:'Kabr-i şerifin kuzey tarafında, parmaklıklar içindeki bölümün arka kısmı. Ziyaret yolunun sonuna doğru solunuzda kalır.',t:[
+'Peygamber Efendimizin kızı Hz. Fâtıma ve Hz. Ali’nin evi, Hz. Âişe’nin odasının hemen arkasındaydı. Hz. Hasan ve Hz. Hüseyin bu evde büyüdü.',
+'Peygamber Efendimiz Ahzâb suresinin “Ey ehl-i beyt, Allah sizden günahı gidermek ve sizi tertemiz yapmak istiyor” ayeti indikten sonra, aylarca sabah namazına giderken bu evin kapısında durur ve “Namaz, ey ehl-i beyt!” diyerek onları uyandırırdı.',
+'Bu bölgede Mihrâbü’t-Teheccüd denilen küçük bir mihrap da vardır; Peygamber Efendimizin gece namazını burada kıldığı rivayet edilir.']},
+{n:'Suffe',w:'Kabr-i şerifin kuzeyinde, parmaklıkların arka tarafında, yerden biraz yüksek, etrafı alçak bir korkulukla çevrili düz bir platform.',t:[
+'İlk mescidin arka tarafında üstü örtülü bir sofa vardı; buna Suffe, burada kalanlara da Ashâb-ı Suffe denirdi. Kimsesiz, evi olmayan, bütün vaktini ilim öğrenmeye adamış sahabeler burada kalırdı. Sayıları zaman zaman yetmişi, hatta dört yüzü bulurdu.',
+'Peygamber Efendimiz onlara kendisi ders verir, kendisine gelen hediyeleri onlarla paylaşırdı. Ebû Hüreyre bunlardan biriydi; açlıktan bayıldığı günler olduğunu anlatır. Ama burada öğrendikleriyle en çok hadis rivayet eden sahabe oldu.',
+'Suffe, İslam’ın ilk okulu, ilk yatılı medresesi olarak kabul edilir. Bugün işaretlenmiş olan bu platform, o dönemin Suffe’sinin yerini gösterir.']},
+{n:'Cebrail kapısı (Bâb-ı Cibrîl)',w:'Mescidin doğu duvarında, kabr-i şerifin hizasındaki kapı. Bakî mezarlığına çıkarken yakınından geçersiniz.',t:[
+'Peygamber Efendimiz mescide genellikle evine yakın olan bu kapıdan girip çıkardı. Kapının eski adı Osman kapısıydı.',
+'Rivayete göre Hendek Savaşı’nın bittiği gün Peygamber Efendimiz silahlarını bırakmışken Cebrail aleyhisselam bu kapının yanına geldi ve “Siz silahlarınızı bıraktınız ama melekler henüz bırakmadı” diyerek Kurayza oğullarının üzerine yürümesini bildirdi. Kapının adı bu olaydan gelir.']},
+{n:'Osmanlı bölümü ve Yeşil Kubbe',w:'Kıble tarafındaki eski bölümde, küçük kubbeli ve kırmızı taşlı sütunlu kısım Osmanlı yapısıdır. Yeşil Kubbe’yi en iyi mescidin güneydoğusundaki avludan görebilirsiniz.',t:[
+'Mescid-i Nebevî’nin bugün ayakta kalan en eski kısmı, 1849 ile 1861 yılları arasında Osmanlı padişahı Sultan Abdülmecid döneminde yeniden inşa edilen bölümdür. Kubbelerin içindeki süslemeler ve duvarlardaki hat yazıları o döneme aittir. Duvarlardaki yazılar arasında Peygamber Efendimizin isimleri ve Kaside-i Bürde’den beyitler bulunur.',
+'Kabr-i şerifin üzerindeki kubbe ilk olarak Memlükler döneminde yapıldı; 1837’de Sultan İkinci Mahmud döneminde yeşile boyandı. O günden beri Yeşil Kubbe, Medine’nin ve Peygamber sevgisinin sembolü olmuştur.',
+'Osmanlı ustalarının bu inşaatta büyük bir edeple çalıştıkları, taşları gürültü olmasın diye mescidin dışında hazırladıkları, çalışırken abdestli olmaya ve Kur’an okumaya dikkat ettikleri anlatılır.']}
+]}
+];
+const DUA={
+niyet:{n:'Umre niyeti',ar:'اللّٰهُمَّ إِنِّي أُرِيدُ الْعُمْرَةَ فَيَسِّرْهَا لِي وَتَقَبَّلْهَا مِنِّي',o:'Allâhümme innî ürîdü’l-umrate fe yessirhâ lî ve tekabbelhâ minnî.',m:'Allah’ım, umre yapmak istiyorum. Onu bana kolaylaştır ve benden kabul eyle.'},
+telbiye:{n:'Telbiye',ar:'لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',o:'Lebbeyk, Allâhümme lebbeyk. Lebbeyke lâ şerîke leke lebbeyk. İnne’l-hamde ve’n-ni’mete leke ve’l-mülk. Lâ şerîke lek.',m:'Buyur Allah’ım, buyur! Buyur, senin hiçbir ortağın yoktur, buyur! Şüphesiz hamd de nimet de senindir, mülk de senindir. Senin hiçbir ortağın yoktur.'},
+giris:{n:'Mescide giriş',ar:'بِسْمِ اللّٰهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللّٰهِ، اللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',o:'Bismillâh, ve’s-salâtü ve’s-selâmü alâ Resûlillâh. Allâhümme’ftah lî ebvâbe rahmetik.',m:'Allah’ın adıyla. Salat ve selam Allah’ın Resûlüne olsun. Allah’ım, bana rahmet kapılarını aç.'},
+hacer:{n:'Hacerü’l-Esved’i selamlarken',ar:'بِسْمِ اللّٰهِ وَاللّٰهُ أَكْبَرُ',o:'Bismillâhi Allâhu ekber.',m:'Allah’ın adıyla. Allah en büyüktür.'},
+rabbena:{n:'Rükn-i Yemânî ile Hacerü’l-Esved arasında',ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',o:'Rabbenâ âtinâ fi’d-dünyâ haseneten ve fi’l-âhirati haseneten ve kınâ azâbe’n-nâr.',m:'Rabbimiz, bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.'},
+safa:{n:'Safa’ya yaklaşırken',ar:'إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللّٰهِ، أَبْدَأُ بِمَا بَدَأَ اللّٰهُ بِهِ',o:'İnne’s-Safâ ve’l-Mervete min şeâirillâh. Ebdeü bimâ bedeallâhü bih.',m:'Şüphesiz Safa ile Merve Allah’ın nişanelerindendir. Allah’ın başladığı yerden başlıyorum.'},
+safadua:{n:'Safa ve Merve’nin üzerinde',ar:'اللّٰهُ أَكْبَرُ، اللّٰهُ أَكْبَرُ، اللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ',o:'Allâhu ekber, Allâhu ekber, Allâhu ekber. Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü’l-mülkü ve lehü’l-hamdü ve hüve alâ külli şey’in kadîr. Lâ ilâhe illallâhu vahdeh, enceze va’deh, ve nasara abdeh, ve hezeme’l-ahzâbe vahdeh.',m:'Allah en büyüktür (üç kez). Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O her şeye kadirdir. Allah’tan başka ilah yoktur, O tektir. Sözünü yerine getirdi, kuluna yardım etti ve düşman gruplarını tek başına yendi.'},
+say:{n:'Sa’y sırasında',ar:'رَبِّ اغْفِرْ وَارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَكْرَمُ',o:'Rabbiğfir verham, inneke ente’l-eazzü’l-ekram.',m:'Rabbim, bağışla ve merhamet et. Şüphesiz sen en güçlü ve en cömert olansın.'},
+zemzem:{n:'Zemzem içerken',ar:'اللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ',o:'Allâhümme innî es’elüke ilmen nâfiâ, ve rizkan vâsiâ, ve şifâen min külli dâ.',m:'Allah’ım, senden faydalı ilim, bol rızık ve her hastalıktan şifa dilerim.'},
+selam:{n:'Kabr-i şerifte selam',ar:'السَّلَامُ عَلَيْكَ يَا رَسُولَ اللّٰهِ، السَّلَامُ عَلَيْكَ يَا حَبِيبَ اللّٰهِ',o:'Esselâmü aleyke yâ Resûlallâh. Esselâmü aleyke yâ Habîballâh.',m:'Selam sana ey Allah’ın Resûlü. Selam sana ey Allah’ın sevgilisi.'}
+};
+const UMRE=[
+{n:'Hazırlık ve ihram',du:[],t:[
+'Umrenin ilk adımı ihramdır. İhram, umreye niyet edip telbiye getirerek bazı helal şeyleri kendine yasaklamaktır. İhrama, mîkât denilen sınırı geçmeden girilir. Medine’den gelenler Zülhuleyfe’de, yani Âbâr-ı Ali’de; Mekke’de bulunanlar Harem dışında, genellikle Ten’im’de, Hz. Âişe Mescidi’nde ihrama girer. Uçakla doğrudan Cidde’ye gidiyorsanız uçak mîkât hizasından geçmeden ihrama girmeniz gerekir; uçakta bu an anons edilir.',
+'İhrama girmeden önce tırnaklar kesilir, istenmeyen tüyler temizlenir, gusül abdesti alınır; bu mümkün değilse abdest alınır. Erkekler dikişsiz iki parça beyaz örtüye bürünür: biri belden aşağı sarılır, diğeri omuzlara alınır. Ayakta topuk ve üst kısmı açık terlik ya da sandalet olur. Kadınlar normal tesettürlü kıyafetleriyle ihrama girer; yüzleri ve elleri açık kalır.',
+'İhramlıyken şunlar yasaktır: erkeklerin dikişli elbise giymesi ve başını örtmesi, saç, sakal ve tüy kesmek, tırnak kesmek, güzel koku sürmek, eşlerin yakınlaşması, Harem bölgesinde av yapmak ve bitki koparmak, kavga etmek ve kötü söz söylemek. Kokulu sabun ve şampuan da kullanılmamalıdır.',
+'Hangi durumda ne gerektiği gibi ayrıntılar mezheplere göre farklılık gösterebilir. Tereddüt ettiğinizde kafilenizin din görevlisine ya da Diyanet’in hac ve umre rehberine danışın.']},
+{n:'Niyet ve telbiye',du:['niyet','telbiye'],t:[
+'İhram örtülerini giydikten sonra, kerahat vakti değilse iki rekât ihram namazı kılınır. Birinci rekâtta Kâfirûn, ikinci rekâtta İhlâs suresi okunması güzeldir.',
+'Sonra umreye niyet edilir ve ardından telbiye getirilir. Niyet ile birlikte telbiye söylendiği andan itibaren ihrama girmiş olursunuz ve ihram yasakları başlar.',
+'Yolculuk boyunca telbiyeye sık sık devam edilir; erkekler sesli, kadınlar kendi duyacakları kadar söyler. Umrede telbiye, tavafa başlarken Hacerü’l-Esved’i selamlamakla birlikte sona erer.']},
+{n:'Mescid-i Haram’a giriş',du:['giris'],t:[
+'Mekke’ye varıp eşyalarınızı otele bıraktıktan sonra, abdestli olarak Mescid-i Haram’a gidilir. Hangi kapıdan girdiğinizi ve kapının numarasını mutlaka not edin; bunun için uygulamadaki Kaybolursam bölümünü kullanabilirsiniz.',
+'Mescide sağ ayakla, giriş duasını okuyarak girilir. Kâbe’yi ilk gördüğünüzde durup dua edin. Umre için gelenler tahiyyetü’l-mescid namazı kılmaz; çünkü Mescid-i Haram’ın selamlaması tavaftır. Doğrudan tavafa geçilir.']},
+{n:'Tavaf',du:['hacer','rabbena'],c:'tavaf',t:[
+'Tavaf, Kâbe’nin etrafında yedi kez dönmektir; her bir dönüşe şavt denir. Tavaf için abdestli olmak gerekir. Abdestiniz bozulursa çıkıp abdest alır, kaldığınız şavttan devam edersiniz.',
+'Erkekler tavafa başlamadan önce ihramın üst örtüsünü sağ koltuğunun altından geçirip sol omzunun üzerine atar, sağ omuz açık kalır. Buna ıztıba denir ve yalnız bu tavafta yapılır. Ayrıca erkekler ilk üç şavtta adımlarını kısaltıp omuzlarını silkerek çalımlı ve hızlı yürür; buna remel denir. Kalabalıkta mümkün olmazsa normal yürünür.',
+'Tavafa Hacerü’l-Esved’in hizasından başlanır. Kâbe sol tarafınızda kalacak şekilde durun, Hacerü’l-Esved’e dönün, ellerinizi kaldırıp “Bismillâhi Allâhu ekber” deyin ve elinizle işaret edip elinizi öpün. Kalabalıkta taşa ulaşmak için itişmek doğru değildir; uzaktan selamlamak yeterlidir. Karşı duvardaki yeşil ışık başlangıç noktasını gösterir.',
+'Şavtlar için özel bir dua şartı yoktur. Kur’an okuyabilir, zikir yapabilir, kendi dilinizle dua edebilirsiniz. Rükn-i Yemânî ile Hacerü’l-Esved arasında “Rabbenâ âtinâ” duasını okumak sünnettir. Her şavtın sonunda Hacerü’l-Esved hizasına gelince yine selamlayıp yeni şavta başlarsınız. Kaçıncı şavtta olduğunuzu şaşırmamak için aşağıdaki sayacı kullanın: her Hacerü’l-Esved hizasına gelişte bir kez dokunun. Şavt sayısında şüpheye düşerseniz az olanı esas alın.']},
+{n:'Tavaf namazı ve Zemzem',du:['zemzem'],t:[
+'Yedinci şavt bitince erkekler omuzlarını örter. Sonra mümkünse Makam-ı İbrahim’in arkasında, kalabalıksa mescidin herhangi bir yerinde iki rekât tavaf namazı kılınır. Birinci rekâtta Kâfirûn, ikinci rekâtta İhlâs okunur.',
+'Namazdan sonra Zemzem içilir. Peygamber Efendimiz “Zemzem ne niyetle içilirse onun içindir” buyurmuştur. Kıbleye dönerek, besmeleyle, birkaç yudumda içip dua edin. Sonra mümkünse Mültezem’de dua edilir ve sa’y için Safa’ya gidilir.']},
+{n:'Sa’y',du:['safa','safadua','say'],c:'say',t:[
+'Sa’y, Safa ile Merve tepeleri arasında yedi kez gidip gelmektir. Safa’dan Merve’ye gitmek bir şavt, Merve’den Safa’ya dönmek ikinci şavt sayılır. Böylece sa’y Safa’da başlar, yedinci şavt Merve’de biter. Sa’y için abdest şart değildir ama abdestli olmak daha faziletlidir.',
+'Safa’ya yaklaşırken “İnne’s-Safâ ve’l-Mervete” ayetini okuyun. Safa’nın üzerine çıkınca Kâbe’ye dönün, ellerinizi dua eder gibi kaldırın, tekbir ve tehlil getirip dua edin. Sonra Merve’ye doğru yürüyün.',
+'Yolun ortasında yeşil ışıklarla işaretlenmiş bölüm vardır. Erkekler bu iki yeşil işaret arasında hafifçe koşar; kadınlar normal yürür. Burası Hz. Hacer’in, bebeğini göremediği vadi tabanında koştuğu yerdir. Merve’ye varınca orada da Kâbe’ye dönüp aynı şekilde dua edilir.',
+'Her tepeye varışta aşağıdaki sayaca bir kez dokunun; sayaç sıradaki yönü de gösterir. Yorulursanız oturup dinlenebilirsiniz; yürüyemeyenler için tekerlekli sandalye ve elektrikli araçlar vardır.']},
+{n:'Tıraş ve ihramdan çıkış',du:[],t:[
+'Sa’y bittikten sonra saç tıraşı olunur ve böylece ihramdan çıkılır. Erkekler için saçı tamamen kazıtmak daha faziletlidir. Peygamber Efendimiz saçını kazıtanlar için üç kez, kısaltanlar için bir kez rahmet duası etmiştir. Kısaltmak da caizdir; Hanefi mezhebine göre başın en az dörtte birinden parmak ucu kadar kesmek gerekir.',
+'Kadınlar saçlarının ucundan parmak ucu kadar keserler; bunu kadın bir yakını ya da kendileri yapabilir. Saç kesilmeden ihram yasakları devam eder.',
+'Tıraşla birlikte umreniz tamamlanmış olur ve ihram yasakları kalkar. Allah kabul etsin. Bu nimete şükür olarak iki rekât namaz kılmak ve dua etmek güzeldir. Mekke’de kaldığınız sürece bol bol tavaf etmeye, namazları Mescid-i Haram’da kılmaya gayret edin; Mekke’den ayrılırken de veda tavafı yapmak güzeldir.']}
+];
+
+P.mekke.push(...NEWP.mekke);P.medine.push(...NEWP.medine);
 const ALL=[...P.mekke,...P.medine];
-let city='mekke',pos=null,cur=null,tts=null,watch=null;
-const done=new Set(),heard=new Set();
-try{JSON.parse(localStorage.getItem('mm-seen')||'[]').forEach(i=>done.add(i))}catch(e){}
-const save=()=>{try{localStorage.setItem('mm-seen',JSON.stringify([...done]))}catch(e){}};
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let view='mekke',tourI=0,pos=null,cur=null,tts=null,watch=null,nextKey=null;
+const done=new Set(ls.get('mm-seen',[])),heard=new Set();
 const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const bearing=(a,b,c,d)=>{const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return(Math.atan2(y,x)/r+360)%360};
 const fmt=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
-function render(){
-$('list').innerHTML=P[city].map((p,i)=>{
+const pb=(k,label)=>`<button class="b p" data-k="${k}">${cur===k?'Durdur':label}</button>`;
+
+/* --- dinlenecek öğeler --- */
+function item(k){
+let m;
+if(m=k.match(/^d-(\w+)$/)){const d=DUA[m[1]];return d&&{title:d.n,lines:[d.n+'.',d.o,'Anlamı: '+d.m]}}
+if(m=k.match(/^t(\d+)-(\d+)$/)){const T=TOURS[+m[1]],s=T&&T.stops[+m[2]];if(!s)return null;const nx=T.stops[+m[2]+1];
+return{title:s.n,lines:[s.n+'.','Nasıl bulunur: '+s.w,...s.t],next:nx?`t${m[1]}-${+m[2]+1}`:null}}
+if(m=k.match(/^u(\d+)$/)){const u=UMRE[+m[1]];if(!u)return null;
+return{title:u.n,lines:[(+m[1]+1)+'. adım: '+u.n+'.',...u.t,...u.du.map(x=>DUA[x]).map(d=>d.n+'. '+d.o+' Anlamı: '+d.m)],next:UMRE[+m[1]+1]?'u'+(+m[1]+1):null}}
+const dm=k.endsWith('-d'),p=ALL.find(x=>x.id===(dm?k.slice(0,-2):k));if(!p)return null;
+return dm?{title:'Ne yapılır: '+p.n,lines:[p.n+'. Burada ne yapılır, ne okunur.',p.d]}:{title:p.n,lines:[p.n+'.',...p.t,'Bunu biliyor muydunuz? '+p.k],place:p.id};
+}
+
+/* --- ses --- */
+const MALE=/\b(cem|tolga|ahmet|mehmet|emre|kerem|murat|erkek)\b|(^|[^e])male/i,FEM=/yelda|filiz|seda|emel|zeynep|female|kadın/i;
+const trv=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang)):[];
+const vsel=()=>$('voice').value;
+const rate=()=>+$('rate').value;
+function pickVoice(){const all=trv(),sel=vsel();if(sel&&sel!=='claude'){const v=all.find(x=>x.voiceURI===sel);if(v)return v}
+return all.find(v=>MALE.test(v.name))||all.find(v=>!FEM.test(v.name)&&/natural|enhanced|premium|network/i.test(v.name))||all.find(v=>!FEM.test(v.name))||all[0]||null}
+function fillVoices(){const all=trv(),el=$('voice'),keep=(()=>{try{return localStorage.getItem('mm-voice')||''}catch(e){return ''}})();
+el.innerHTML='<option value="">Otomatik (Türkçe erkek ses varsa o)</option>'+all.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${MALE.test(v.name)?' · erkek':FEM.test(v.name)?' · kadın':''}</option>`).join('')+(tts?'<option value="claude">Claude sesi (aksanlı okur)</option>':'');
+if([...el.options].some(o=>o.value===keep))el.value=keep;
+const m=all.some(v=>MALE.test(v.name));
+$('vnote').textContent=!all.length?'Bu cihazda Türkçe ses bulunamadı. iPhone: Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler › Türkçe › “Cem” sesini indirin. Android: Ayarlar › Metin okuma çıktısı › Google › Türkçe ses verisini indirin.':m?'':'Cihazınızda Türkçe erkek ses görünmüyor. iPhone: Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler › Türkçe › “Cem” sesini indirin. Android: Ayarlar › Metin okuma çıktısı › Google › Türkçe › erkek ses seçin. Bu arada “Ses kalınlığı” ile sesi kalınlaştırabilirsiniz.'}
+function utter(t){const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=rate();u.pitch=+$('pitch').value;const v=pickVoice();if(v)u.voice=v;return u}
+function bar(){const it=cur&&item(cur);$('now').classList.toggle('on',!!(cur||nextKey));
+$('nowt').textContent=cur?('Anlatılıyor: '+(it?it.title:'')):nextKey?('Sıradaki: '+item(nextKey).title):'';
+$('next').hidden=!!cur||!nextKey;$('stop').textContent=cur?'Durdur':'Kapat'}
+function stopAll(){cur=null;nextKey=null;if(tts){try{tts.stop()}catch(e){}}if(window.speechSynthesis)speechSynthesis.cancel();bar();render()}
+async function play(k){
+const it=item(k);if(!it)return;
+stopAll();cur=k;if(it.place)heard.add(it.place);bar();render();
+const fin=()=>{if(cur===k){cur=null;nextKey=it.next||null;bar();render()}};
+if((vsel()==='claude'||!window.speechSynthesis)&&tts){try{const L=it.lines.map(text=>({text,language:'tr',rate:rate()}));const ps=[tts.speak([L[0]])];for(const l of L.slice(1))ps.push(tts.add([l]));await Promise.all(ps);fin();return}catch(e){if(cur!==k)return;if(e&&e.code==='viewer_stopped'){fin();return}}}
+if(!window.speechSynthesis){$('st').textContent='Bu tarayıcı sesli okumayı desteklemiyor; metinleri ekrandan okuyabilirsiniz.';fin();return}
+const parts=it.lines.flatMap(t=>t.split(/(?<=[.!?…:])\s+/)).filter(Boolean);
+parts.forEach((t,i)=>{const u=utter(t);if(i===parts.length-1)u.onend=fin;speechSynthesis.speak(u)});
+}
+function say(t){if(!window.speechSynthesis||!ls.get('mm-saycnt',true))return;if(cur)return;speechSynthesis.cancel();speechSynthesis.speak(utter(t))}
+
+/* --- görünümler --- */
+function rPlaces(){
+$('list').innerHTML=P[view].map((p,i)=>{
 const d=pos?dist(pos.la,pos.lo,p.la,p.lo):null;
-return `<article class="card${done.has(p.id)?' seen':''}${cur===p.id?' playing':''}" id="c-${p.id}">
+return `<article class="card${done.has(p.id)?' seen':''}${cur===p.id||cur===p.id+'-d'?' playing':''}" id="c-${p.id}">
 <div class="top"><div class="num">${done.has(p.id)?'✓':i+1}</div><div style="flex:1">
 <h2>${p.n}</h2><div class="ar" lang="ar">${p.a}</div>
 <div class="meta">${p.y}${d!=null?` · <span class="dist">${fmt(d)}</span>`:''}</div></div></div>
 <p class="sum">${p.s}</p>
-<div class="row"><button class="b p" data-play="${p.id}">${cur===p.id?'Durdur':'Tarihini dinle'}</button>
-<button class="b g" data-play="${p.id}-d">${cur===p.id+'-d'?'Durdur':'Ne yapılır, ne okunur'}</button></div><div class="row">
-<button class="b" data-seen="${p.id}">${done.has(p.id)?'Ziyaret edildi':'Ziyaret ettim'}</button>
+<div class="row">${pb(p.id,'Tarihini dinle')}<button class="b g" data-k="${p.id}-d">${cur===p.id+'-d'?'Durdur':'Ne yapılır, ne okunur'}</button></div>
+<div class="row"><button class="b" data-seen="${p.id}">${done.has(p.id)?'Ziyaret edildi':'Ziyaret ettim'}</button>
 <a href="https://www.google.com/maps/search/?api=1&query=${p.la},${p.lo}" target="_blank" rel="noopener">Haritada aç</a></div>
 <details><summary>Tarihin metni</summary>${p.t.map(x=>`<p>${x}</p>`).join('')}<h3>Bunu biliyor muydunuz?</h3><p>${p.k}</p></details>
 <details><summary>Ne yapılır, ne okunur (metin)</summary><p>${p.d}</p></details>
 </article>`}).join('')}
-function setCity(c){city=c;$('t-mekke').setAttribute('aria-selected',c==='mekke');$('t-medine').setAttribute('aria-selected',c==='medine');render();near()}
-function stopAll(){cur=null;if(tts){try{tts.stop()}catch(e){}}if(window.speechSynthesis)speechSynthesis.cancel();$('now').classList.remove('on');render()}
-function rate(){return +$('rate').value}
-const MALE=/\b(cem|tolga|ahmet|mehmet|emre|kerem|murat|erkek)\b|(^|[^e])male/i,FEM=/yelda|filiz|seda|emel|zeynep|female|kadın/i;
-const trv=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang)):[];
-const vsel=()=>$('voice').value;
-function pickVoice(){const all=trv(),sel=vsel();if(sel&&sel!=='claude'){const v=all.find(x=>x.voiceURI===sel);if(v)return v}
-return all.find(v=>MALE.test(v.name))||all.find(v=>!FEM.test(v.name)&&/natural|enhanced|premium|network/i.test(v.name))||all.find(v=>!FEM.test(v.name))||all[0]||null}
-function fillVoices(){const all=trv(),el=$('voice'),keep=(()=>{try{return localStorage.getItem('mm-voice')||''}catch(e){return ''}})();
-el.innerHTML='<option value="">Otomatik (Türkçe erkek ses varsa o)</option>'+all.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${v.name.replace(/</g,'&lt;')}${MALE.test(v.name)?' · erkek':FEM.test(v.name)?' · kadın':''}</option>`).join('')+(tts?'<option value="claude">Claude sesi (aksanlı okur)</option>':'');
-if([...el.options].some(o=>o.value===keep))el.value=keep;
-const m=all.some(v=>MALE.test(v.name));
-$('vnote').textContent=!all.length?'Bu cihazda Türkçe ses bulunamadı. iPhone: Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler › Türkçe › “Cem” sesini indirin. Android: Ayarlar › Metin okuma çıktısı › Google › Türkçe ses verisini indirin.':m?'':'Cihazınızda Türkçe erkek ses görünmüyor. iPhone: Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler › Türkçe › “Cem” sesini indirin. Android: Ayarlar › Metin okuma çıktısı › Google › Türkçe › erkek ses seçin. Bilgisayarda Edge tarayıcısı “Ahmet” sesini sunar. Bu arada “Ses kalınlığı” ile sesi kalınlaştırabilirsiniz.'}
-async function play(id){
-const dm=id.endsWith('-d'),pid=dm?id.slice(0,-2):id,p=ALL.find(x=>x.id===pid);if(!p)return;
-stopAll();cur=id;if(!dm)heard.add(pid);
-$('nowt').textContent=(dm?'Ne yapılır: ':'Anlatılıyor: ')+p.n;$('now').classList.add('on');render();
-const lines=dm?[p.n+'. Burada ne yapılır, ne okunur.',p.d]:[p.n+'.',...p.t,'Bunu biliyor muydunuz? '+p.k];
-const fin=()=>{if(cur===id){cur=null;$('now').classList.remove('on');render()}};
-if((vsel()==='claude'||!window.speechSynthesis)&&tts){try{const L=lines.map(text=>({text,language:'tr',rate:rate()}));const ps=[tts.speak([L[0]])];for(const l of L.slice(1))ps.push(tts.add([l]));await Promise.all(ps);fin();return}catch(e){if(cur!==id)return;if(e&&e.code==='viewer_stopped'){fin();return}}}
-if(!window.speechSynthesis){$('st').textContent='Bu tarayıcı sesli okumayı desteklemiyor; metni “Tarihin metni” bölümünden okuyabilirsiniz.';fin();return}
-const v=pickVoice(),parts=lines.flatMap(t=>t.split(/(?<=[.!?…:])\s+/)).filter(Boolean);
-parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=rate();u.pitch=+$('pitch').value;if(v)u.voice=v;if(i===parts.length-1)u.onend=fin;speechSynthesis.speak(u)});
+function rTour(){
+$('tsel').innerHTML=TOURS.map((T,i)=>`<button class="b" data-tour="${i}" aria-pressed="${i===tourI}">${T.n}</button>`).join('');
+const T=TOURS[tourI];$('tsum').textContent=T.s;
+$('tlist').innerHTML=T.stops.map((s,i)=>{const k=`t${tourI}-${i}`;return `<article class="card${cur===k?' playing':''}" id="c-${k}">
+<div class="top"><div class="num">${i+1}</div><div style="flex:1"><h2>${s.n}</h2></div></div>
+<div class="where"><b>Nasıl bulunur:</b> ${s.w}</div>
+<div class="row">${pb(k,'Dinle')}</div>
+<details><summary>Metni oku</summary>${s.t.map(x=>`<p>${x}</p>`).join('')}</details></article>`}).join('')}
+function duaBox(key){const d=DUA[key],k='d-'+key;return `<div class="dua"><div class="hd">${d.n}<button class="b s" data-k="${k}">${cur===k?'Durdur':'Dinle'}</button></div><div class="arb" lang="ar">${d.ar}</div><div class="ok">${d.o}</div><div class="mn">${d.m}</div></div>`}
+function counter(c){const n=CNT[c],max=7,isS=c==='say';
+let hint;if(c==='tavaf'){hint=n>=max?'Tavaf tamamlandı. Erkekler omzunu örtsün; sırada tavaf namazı var.':n===0?'Hacerü’l-Esved hizasından başlayın. Her şavtı bitirip yeşil ışık hizasına geldiğinizde dokunun.':(n+1)+'. şavttasınız'+(n<3?' · erkekler için remel':'')}
+else{hint=n>=max?'Sa’y tamamlandı. Merve’desiniz; sırada tıraş var.':n===0?'Safa’dasınız. Merve’ye yürüyün; vardığınızda dokunun.':(n%2?'Merve’desiniz. Safa’ya yürüyün.':'Safa’dasınız. Merve’ye yürüyün.')+' ('+(n+1)+'. şavt)'}
+return `<div class="ctr"><div class="hint">${isS?'Sa’y sayacı':'Tavaf sayacı'}</div>
+<button class="big${n>=max?' done':''}" data-cnt="${c}" aria-label="${isS?'Sa’y':'Tavaf'} şavtı ekle, şu an ${n}">${n}<small>/ 7 şavt${n>=max?' ✓':''}</small></button>
+<div class="dots">${Array.from({length:7},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>
+<div>${hint}</div>
+<div class="row" style="justify-content:center"><button class="b s" data-undo="${c}">Geri al</button><button class="b s" data-reset="${c}">${RS===c?'Emin misiniz? Tekrar dokunun':'Sıfırla'}</button></div>
+<label><input type="checkbox" data-saycnt ${ls.get('mm-saycnt',true)?'checked':''}> Sayıyı sesli söyle</label></div>`}
+let CNT=ls.get('mm-cnt',{tavaf:0,say:0}),RS=null;
+function rUmre(){
+$('ulist').innerHTML=UMRE.map((u,i)=>{const k='u'+i;return `<article class="card${cur===k?' playing':''}" id="c-${k}">
+<div class="top"><div class="num">${i+1}</div><div style="flex:1"><h2>${u.n}</h2></div></div>
+<div class="row" style="margin-top:10px">${pb(k,'Bu adımı dinle')}</div>
+<details${u.c?' open':''}><summary>Açıklama ve dualar</summary>${u.t.map(x=>`<p>${x}</p>`).join('')}${u.du.map(duaBox).join('')}</details>
+${u.c?counter(u.c):''}</article>`}).join('');
+$('dlist').innerHTML=Object.keys(DUA).map(duaBox).join('');
 }
+const KF=['k-hotel','k-addr','k-gate1','k-gate2','k-meet','k-t1','k-t2','k-t3'];
+function rKayip(){const K=ls.get('mm-kayip',{});KF.forEach(f=>{const el=$(f);if(document.activeElement!==el)el.value=K[f]||''});
+$('k-saved').textContent=K.lat?'Kayıtlı konum var ('+new Date(K.at).toLocaleDateString('tr-TR')+')':'Henüz konum kaydedilmedi.';
+const m=$('k-map');if(K.lat){m.hidden=false;m.href=`https://www.google.com/maps/dir/?api=1&destination=${K.lat},${K.lon}&travelmode=walking`}else m.hidden=true;
+$('k-calls').innerHTML=[['k-t1','Rehberi ara'],['k-t2','Yakınımı ara'],['k-t3','Konsolosluğu ara']].filter(([f])=>K[f]).map(([f,l])=>`<a class="b" style="text-decoration:none;display:inline-flex;align-items:center" href="tel:${esc(K[f].replace(/[^\d+]/g,''))}">${l}: ${esc(K[f])}</a>`).join('')}
+function render(){
+document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+$('s-places').hidden=!(view==='mekke'||view==='medine');$('s-ic').hidden=view!=='ic';$('s-umre').hidden=view!=='umre';$('s-kayip').hidden=view!=='kayip';
+if(view==='mekke'||view==='medine')rPlaces();else if(view==='ic')rTour();else if(view==='umre')rUmre();else rKayip()}
+function setView(v){view=v;ls.set('mm-view',v);render();near();window.scrollTo({top:0})}
+
+/* --- konum: yerler --- */
 function near(){
-if(!pos){return}
+if(!pos)return;
 let best=null,bd=1e12;ALL.forEach(p=>{const d=dist(pos.la,pos.lo,p.la,p.lo);if(d<bd){bd=d;best=p}});
 const inside=bd<=best.r;
 $('near').textContent=inside?'Buradasınız: '+best.n:'En yakın yer: '+best.n+' · '+fmt(bd);
 if(inside&&$('auto').checked&&!heard.has(best.id)&&!cur){
-const c=P.mekke.includes(best)?'mekke':'medine';if(c!==city)setCity(c);
+const c=P.mekke.includes(best)?'mekke':'medine';if(c!==view&&(view==='mekke'||view==='medine'))setView(c);
 play(best.id);const el=$('c-'+best.id);if(el)el.scrollIntoView({block:'center'})}
 }
 function startGps(){
 if(!navigator.geolocation){$('st').textContent='Bu cihazda konum desteklenmiyor. Kartlardan seçerek dinleyebilirsiniz.';return}
 if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;pos=null;$('gps').textContent='Konumla turu başlat';$('near').textContent='Konum kapalı';render();return}
 $('st').textContent='Konum aranıyor…';
-watch=navigator.geolocation.watchPosition(g=>{pos={la:g.coords.latitude,lo:g.coords.longitude};$('st').textContent='Konum açık (±'+Math.round(g.coords.accuracy)+' m). Ekranı açık tutun.';$('gps').textContent='Konumu kapat';render();near()},
+watch=navigator.geolocation.watchPosition(g=>{pos={la:g.coords.latitude,lo:g.coords.longitude};$('st').textContent='Konum açık (±'+Math.round(g.coords.accuracy)+' m). Ekranı açık tutun.';$('gps').textContent='Konumu kapat';if(view==='mekke'||view==='medine')rPlaces();near()},
 e=>{$('st').textContent='Konum alınamadı'+(e.code===1?' (izin verilmedi).':'.')+' Bulunduğunuz yerin kartındaki “Tarihini dinle” düğmesine dokunun.';if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null},
 {enableHighAccuracy:true,maximumAge:10000,timeout:30000});
 }
-$('t-mekke').onclick=()=>setCity('mekke');$('t-medine').onclick=()=>setCity('medine');
-$('gps').onclick=startGps;$('stop').onclick=stopAll;
+
+/* --- kaybolursam: otele dönüş --- */
+let kWatch=null,kPos=null,heading=null;
+const DIRS=['kuzey','kuzeydoğu','doğu','güneydoğu','güney','güneybatı','batı','kuzeybatı'];
+function kDraw(){const K=ls.get('mm-kayip',{});if(!kPos||!K.lat)return;
+const d=dist(kPos.la,kPos.lo,K.lat,K.lon),b=bearing(kPos.la,kPos.lo,K.lat,K.lon);
+$('k-dist').textContent=fmt(d);
+$('k-dir').textContent=d<40?'Otelinize çok yakınsınız':'Otel '+DIRS[Math.round(b/45)%8]+' yönünde';
+const rot=heading==null?b:b-heading;$('k-arrow').style.transform=`rotate(${rot}deg)`;
+$('k-note').textContent=heading==null?'Ok, kuzey yukarıda olacak şekilde yönü gösteriyor. Pusula izni verirseniz telefonu çevirdikçe ok otele döner.':'Telefonu önünüzde düz tutun; ok otelinizi gösterir.'}
+function onOri(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h!=null){heading=h;kDraw()}}
+async function kGo(){const K=ls.get('mm-kayip',{});
+if(!K.lat){$('k-nav').hidden=false;$('k-dist').textContent='–';$('k-dir').textContent='Önce otelinizin konumunu kaydedin.';$('k-note').textContent='Konum kaydı yoksa yardım kartını kullanın.';return}
+$('k-nav').hidden=false;$('k-dir').textContent='Konum aranıyor…';
+try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r==='granted')addEventListener('deviceorientation',onOri)}else{addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri)}}catch(e){}
+if(!navigator.geolocation){$('k-dir').textContent='Konum alınamıyor. Google Haritalar bağlantısını kullanın.';return}
+if(kWatch!=null)navigator.geolocation.clearWatch(kWatch);
+kWatch=navigator.geolocation.watchPosition(g=>{kPos={la:g.coords.latitude,lo:g.coords.longitude};kDraw()},e=>{$('k-dir').textContent='Konum alınamadı'+(e.code===1?' (izin verilmedi)':'')+'. Google Haritalar bağlantısını ya da yardım kartını kullanın.'},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}
+function kSave(){if(!navigator.geolocation){$('k-saved').textContent='Bu cihazda konum alınamıyor.';return}
+$('k-saved').textContent='Konum alınıyor…';
+navigator.geolocation.getCurrentPosition(g=>{const K=ls.get('mm-kayip',{});K.lat=g.coords.latitude;K.lon=g.coords.longitude;K.at=Date.now();ls.set('mm-kayip',K);rKayip();$('k-saved').textContent='Otelinizin konumu kaydedildi (±'+Math.round(g.coords.accuracy)+' m).'},
+e=>{$('k-saved').textContent='Konum alınamadı'+(e.code===1?' (izin verilmedi)':'')+'. Otel adını ve adresini yazmanız yine de işe yarar.'},{enableHighAccuracy:true,timeout:30000})}
+
+/* --- olaylar --- */
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)setView(b.dataset.v)};
+$('gps').onclick=startGps;
+$('stop').onclick=stopAll;
+$('next').onclick=()=>{const k=nextKey;if(!k)return;play(k);const el=$('c-'+k);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})};
 $('rate').oninput=e=>{$('rv').textContent=e.target.value;if(tts&&vsel()==='claude'){try{tts.setRate(rate())}catch(x){}}};
-$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.play){cur===b.dataset.play?stopAll():play(b.dataset.play)}
-if(b.dataset.seen){const id=b.dataset.seen;done.has(id)?done.delete(id):done.add(id);save();render()}};
-if(window.speechSynthesis){fillVoices();speechSynthesis.onvoiceschanged=fillVoices}
 $('voice').onchange=e=>{try{localStorage.setItem('mm-voice',e.target.value)}catch(x){}};
-$('test').onclick=()=>{stopAll();if(vsel()==='claude'&&tts){tts.speak([{text:'Esselâmü aleyküm. Mekke ve Medine sesli rehberine hoş geldiniz.',language:'tr'}]).catch(()=>{});return}
-if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance('Esselâmü aleyküm. Mekke ve Medine sesli rehberine hoş geldiniz.');u.lang='tr-TR';u.rate=rate();u.pitch=+$('pitch').value;const v=pickVoice();if(v)u.voice=v;speechSynthesis.speak(u)};
+$('test').onclick=()=>{stopAll();const t='Esselâmü aleyküm. Mekke ve Medine sesli rehberine hoş geldiniz.';if(vsel()==='claude'&&tts){tts.speak([{text:t,language:'tr'}]).catch(()=>{});return}if(window.speechSynthesis)speechSynthesis.speak(utter(t))};
+document.querySelector('main').addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+if(b.dataset.k){cur===b.dataset.k?stopAll():play(b.dataset.k);return}
+if(b.dataset.seen){const id=b.dataset.seen;done.has(id)?done.delete(id):done.add(id);ls.set('mm-seen',[...done]);render();return}
+if(b.dataset.tour){tourI=+b.dataset.tour;ls.set('mm-tour',tourI);rTour();return}
+if(b.dataset.cnt){const c=b.dataset.cnt;if(CNT[c]>=7)return;CNT[c]++;RS=null;ls.set('mm-cnt',CNT);try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}
+say(CNT[c]>=7?(c==='tavaf'?'Yedinci şavt. Tavaf tamamlandı.':'Yedinci şavt. Sa’y tamamlandı.'):CNT[c]+'. şavt tamam.');rUmre();return}
+if(b.dataset.undo){const c=b.dataset.undo;if(CNT[c]>0)CNT[c]--;RS=null;ls.set('mm-cnt',CNT);rUmre();return}
+if(b.dataset.reset){const c=b.dataset.reset;if(RS===c){CNT[c]=0;RS=null;ls.set('mm-cnt',CNT)}else RS=c;rUmre();return}
+});
+document.querySelector('main').addEventListener('change',e=>{if(e.target.matches('[data-saycnt]'))ls.set('mm-saycnt',e.target.checked)});
+KF.forEach(f=>$(f).addEventListener('input',()=>{const K=ls.get('mm-kayip',{});K[f]=$(f).value;ls.set('mm-kayip',K);if(/^k-t/.test(f))rKayip()}));
+$('k-save').onclick=kSave;$('k-go').onclick=kGo;
+$('k-help').onclick=()=>{const K=ls.get('mm-kayip',{});$('h-hotel').textContent=K['k-hotel']||'(otel adı yazılmamış)';$('h-addr').textContent=K['k-addr']||'';$('h-tel').textContent=K['k-t1']?'Rehber / Guide: '+K['k-t1']:'';$('help').classList.add('on');$('h-close').focus()};
+$('h-close').onclick=()=>$('help').classList.remove('on');
+if(window.speechSynthesis){fillVoices();speechSynthesis.onvoiceschanged=fillVoices}
+view=ls.get('mm-view','mekke');tourI=Math.min(ls.get('mm-tour',0),TOURS.length-1);if(!['mekke','medine','ic','umre','kayip'].includes(view))view='mekke';
+if(!ls.get('mm-voiceseen',false)){$('voicebox').open=true;ls.set('mm-voiceseen',true)}
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 if(window.claude&&claude.use)claude.use('tts').then(t=>{tts=t;if(t)fillVoices()}).catch(()=>{});
