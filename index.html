@@ -25,8 +25,9 @@ h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:80
 h1 span{font-family:Amiri,serif;color:var(--gold);font-weight:700;display:block;font-size:.7em;margin-bottom:4px}
 .sub{color:#cbbf9f;margin:0 0 18px;max-width:60ch}
 .tabs{display:flex;gap:4px}
-.tabs button{flex:1;font:700 17px Manrope,sans-serif;padding:14px;border:0;border-radius:12px 12px 0 0;background:#25211b;color:#cbbf9f;cursor:pointer;min-height:48px}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs{padding-bottom:14px}
+.tabs button{flex:1;font:800 19px Manrope,sans-serif;padding:14px;border:2px solid var(--gold);border-radius:999px;background:transparent;color:#efe8da;cursor:pointer;min-height:52px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#13110e}
 main{padding:16px}
 .tour{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;display:grid;gap:12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -325,7 +326,7 @@ function fillVoices(){const all=trv(),el=$('voice'),keep=(()=>{try{return localS
 el.innerHTML='<option value="">Otomatik (Türkçe erkek ses varsa o)</option>'+all.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${v.name.replace(/</g,'&lt;')}${MALE.test(v.name)?' · erkek':FEM.test(v.name)?' · kadın':''}</option>`).join('')+(tts?'<option value="claude">Claude sesi (aksanlı okur)</option>':'');
 if([...el.options].some(o=>o.value===keep))el.value=keep;
 const m=all.some(v=>MALE.test(v.name));
-$('vnote').textContent=!all.length?'Bu cihazda Türkçe ses bulunamadı. Aşağıdaki ayarlardan Türkçe ses indirebilirsiniz.':m?'':'Cihazınızda Türkçe erkek ses görünmüyor. iPhone: Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler › Türkçe › “Cem” sesini indirin. Android: Ayarlar › Metin okuma çıktısı › Google › Türkçe › erkek ses seçin. Bilgisayarda Edge tarayıcısı “Ahmet” sesini sunar. Bu arada “Ses kalınlığı” ile sesi kalınlaştırabilirsiniz.'}
+$('vnote').textContent=!all.length?'Bu cihazda Türkçe ses bulunamadı. iPhone: Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler › Türkçe › “Cem” sesini indirin. Android: Ayarlar › Metin okuma çıktısı › Google › Türkçe ses verisini indirin.':m?'':'Cihazınızda Türkçe erkek ses görünmüyor. iPhone: Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler › Türkçe › “Cem” sesini indirin. Android: Ayarlar › Metin okuma çıktısı › Google › Türkçe › erkek ses seçin. Bilgisayarda Edge tarayıcısı “Ahmet” sesini sunar. Bu arada “Ses kalınlığı” ile sesi kalınlaştırabilirsiniz.'}
 async function play(id){
 const dm=id.endsWith('-d'),pid=dm?id.slice(0,-2):id,p=ALL.find(x=>x.id===pid);if(!p)return;
 stopAll();cur=id;if(!dm)heard.add(pid);
